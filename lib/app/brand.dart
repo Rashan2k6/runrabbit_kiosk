@@ -57,7 +57,8 @@ class Brand {
   static const pillRadius = 99.0;
 
   // Typography
-  static const String? fontFamily = null;
+  static const String fontFamily = 'Inter';
+  static const String headingFontFamily = 'Outfit';
   static const String sinhalaFontFamily = 'NotoSansSinhala';
   static const double sinhalaLineHeight = 1.45;
 }

@@ -12,6 +12,7 @@ class OptionItem {
     this.svgAsset,
     this.color,
     this.subtitle,
+    this.stepNumber,
   });
 
   final String id;
@@ -21,6 +22,7 @@ class OptionItem {
   final String? svgAsset;
   final Color? color;
   final String? subtitle;
+  final String? stepNumber;
 }
 
 /// A responsive grid of interactive routine cards that fills the available vertical space.
@@ -62,10 +64,15 @@ class OptionGrid extends StatelessWidget {
         final cardHeight = shouldScroll ? minCardHeight : naturalCardHeight;
 
         // Scale card contents proportionally to card height
-        final circleDiameter = (cardHeight * 0.40).clamp(64.0, 120.0);
+        final isShort = cardHeight < 130;
+        final isNarrow = totalWidth < 600;
+        final circleDiameter = (cardHeight * 0.40)
+            .clamp(isShort ? 44.0 : (isNarrow ? 52.0 : 60.0), 120.0);
         final iconSize = circleDiameter * 0.60;
-        final labelFontSize = (cardHeight * 0.12).clamp(22.0, 34.0);
-        final radioSize = (cardHeight * 0.16).clamp(32.0, 40.0);
+        final labelFontSize = (cardHeight * 0.12)
+            .clamp(isShort ? 16.0 : (isNarrow ? 18.0 : 20.0), 34.0);
+        final radioSize = (cardHeight * 0.16)
+            .clamp(isShort ? 22.0 : (isNarrow ? 26.0 : 30.0), 40.0);
 
         Widget buildRow(int r) {
           return SizedBox(
@@ -177,7 +184,9 @@ class _OptionCard extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: item.label,
+      label: item.stepNumber != null
+          ? '${item.stepNumber}: ${item.label}'
+          : item.label,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOutCubic,
@@ -205,8 +214,8 @@ class _OptionCard extends StatelessWidget {
             onTap: onTap,
             child: Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: (cardHeight * 0.08).clamp(14.0, 24.0),
-                vertical: (cardHeight * 0.06).clamp(8.0, 18.0),
+                horizontal: (cardHeight * 0.08).clamp(10.0, 24.0),
+                vertical: (cardHeight * 0.06).clamp(6.0, 18.0),
               ),
               child: Row(
                 children: [
@@ -251,7 +260,7 @@ class _OptionCard extends StatelessWidget {
                                 : const SizedBox.shrink())),
                   ),
 
-                  SizedBox(width: (cardHeight * 0.06).clamp(12.0, 20.0)),
+                  SizedBox(width: (cardHeight * 0.06).clamp(8.0, 20.0)),
 
                   // Labels
                   Expanded(
@@ -260,6 +269,43 @@ class _OptionCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+                        if (item.stepNumber != null) ...[
+                          Container(
+                            margin: EdgeInsets.only(
+                              bottom: (cardHeight * 0.025).clamp(3.5, 7.0),
+                            ),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: (cardHeight * 0.045).clamp(8.0, 14.0),
+                              vertical: (cardHeight * 0.016).clamp(3.0, 5.5),
+                            ),
+                            decoration: BoxDecoration(
+                              color: selected
+                                  ? itemColor
+                                  : itemColor.withValues(alpha: 0.13),
+                              borderRadius:
+                                  BorderRadius.circular(Brand.pillRadius),
+                              border: Border.all(
+                                color: selected
+                                    ? itemColor
+                                    : itemColor.withValues(alpha: 0.38),
+                                width: 1.2,
+                              ),
+                            ),
+                            child: Text(
+                              item.stepNumber!,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize:
+                                    (labelFontSize * 0.52).clamp(12.0, 16.5),
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: isSi ? 0.3 : 1.0,
+                                color: selected ? Colors.white : itemColor,
+                                height: isSi ? Brand.sinhalaLineHeight : 1.15,
+                              ),
+                            ),
+                          ),
+                        ],
                         Text(
                           item.label,
                           maxLines: 2,
@@ -292,7 +338,7 @@ class _OptionCard extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(width: (cardHeight * 0.04).clamp(10.0, 16.0)),
+                  SizedBox(width: (cardHeight * 0.04).clamp(6.0, 16.0)),
 
                   // Radio circle indicator:
                   // Selected: item colour (solid fill with white dot)

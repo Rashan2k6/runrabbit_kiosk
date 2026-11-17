@@ -90,7 +90,7 @@ void main() {
 
       final enTheme = buildTheme('en');
       final enBtnStyle = enTheme.filledButtonTheme.style?.textStyle?.resolve({});
-      expect(enBtnStyle?.fontFamily, isNull);
+      expect(enBtnStyle?.fontFamily, equals('Inter'));
       expect(enBtnStyle?.height, isNull);
       expect(enTheme.textTheme.bodyLarge?.height, isNull);
       expect(enTheme.textTheme.titleLarge?.height, isNull);

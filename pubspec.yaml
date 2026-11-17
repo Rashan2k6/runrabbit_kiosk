@@ -22,11 +22,18 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/
+    - assets/images/
     - assets/images/skin_types/
     - assets/images/concerns/
     - assets/images/products/
     - assets/icons/
   fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit-Variable.ttf
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
     - family: NotoSansSinhala
       fonts:
         - asset: assets/fonts/NotoSansSinhala-Regular.ttf

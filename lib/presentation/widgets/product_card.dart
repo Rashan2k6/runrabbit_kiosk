@@ -34,12 +34,16 @@ class ProductCard extends StatelessWidget {
     required this.skinType,
     required this.sensitive,
     required this.s,
+    this.selected = true,
+    this.onToggle,
   });
 
   final Recommendation rec;
   final String? skinType;
   final bool sensitive;
   final Strings s;
+  final bool selected;
+  final VoidCallback? onToggle;
 
   @override
   Widget build(BuildContext context) {
@@ -66,18 +70,24 @@ class ProductCard extends StatelessWidget {
         ? p.shelf
         : '${s.t('shelf')} ${p.shelf}';
 
-    return Container(
+    final cardContent = Container(
       decoration: BoxDecoration(
         color: Brand.surface,
         borderRadius: BorderRadius.circular(Brand.cardRadius),
-        border: Border.all(color: Brand.outline, width: 1.2),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0A000000),
-            blurRadius: 14,
-            offset: Offset(0, 4),
-          ),
-        ],
+        border: Border.all(
+          color:
+              selected ? Brand.outline : Brand.outline.withValues(alpha: 0.6),
+          width: 1.2,
+        ),
+        boxShadow: selected
+            ? const [
+                BoxShadow(
+                  color: Color(0x0A000000),
+                  blurRadius: 14,
+                  offset: Offset(0, 4),
+                ),
+              ]
+            : null,
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -85,7 +95,12 @@ class ProductCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           // 1. Product Image Hero
-          _ProductImageHero(product: p, s: s),
+          _ProductImageHero(
+            product: p,
+            s: s,
+            selected: selected,
+            onToggle: onToggle,
+          ),
 
           // 2. Product Details Section
           Padding(
@@ -328,6 +343,23 @@ class ProductCard extends StatelessWidget {
         ],
       ),
     );
+
+    final interactive = onToggle != null
+        ? Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(Brand.cardRadius),
+              onTap: onToggle,
+              child: cardContent,
+            ),
+          )
+        : cardContent;
+
+    return AnimatedOpacity(
+      duration: const Duration(milliseconds: 200),
+      opacity: selected ? 1.0 : 0.5,
+      child: interactive,
+    );
   }
 }
 
@@ -339,10 +371,14 @@ class _ProductImageHero extends StatelessWidget {
   const _ProductImageHero({
     required this.product,
     required this.s,
+    this.selected = true,
+    this.onToggle,
   });
 
   final domain.Product product;
   final Strings s;
+  final bool selected;
+  final VoidCallback? onToggle;
 
   String _stepNumber() {
     switch (product.step) {
@@ -440,84 +476,119 @@ class _ProductImageHero extends StatelessWidget {
               ),
             ),
 
-            // Routine Step Pill (Top Left)
+            // Routine Step Pill & MATCHED Badge (Top Left)
             Positioned(
               top: a.s(8),
               left: a.s(8),
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: a.s(8),
-                  vertical: a.s(3.5),
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(Brand.pillRadius),
-                  border: Border.all(color: Brand.outlineLight),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x08000000),
-                      blurRadius: 4,
-                      offset: Offset(0, 1),
+              right: a.s(52),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: a.s(8),
+                      vertical: a.s(3.5),
                     ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: a.s(6),
-                      height: a.s(6),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: accent,
-                      ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(Brand.pillRadius),
+                      border: Border.all(color: Brand.outlineLight),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x08000000),
+                          blurRadius: 4,
+                          offset: Offset(0, 1),
+                        ),
+                      ],
                     ),
-                    SizedBox(width: a.s(5)),
-                    Text(
-                      '${_stepNumber()} · ${s.step(product.step.name).toUpperCase()}',
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: a.s(6),
+                          height: a.s(6),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: accent,
+                          ),
+                        ),
+                        SizedBox(width: a.s(5)),
+                        Flexible(
+                          child: Text(
+                            '${_stepNumber()} · ${s.step(product.step.name).toUpperCase()}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: a.s(9.5),
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.8,
+                              color: Brand.primary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: a.s(4)),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: a.s(8),
+                      vertical: a.s(3),
+                    ),
+                    decoration: BoxDecoration(
+                      color: Brand.discountBadgeBg,
+                      borderRadius: BorderRadius.circular(5),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Brand.discountBadgeBg.withValues(alpha: 0.25),
+                          blurRadius: 4,
+                          offset: const Offset(0, 1),
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      'MATCHED',
                       style: TextStyle(
                         fontSize: a.s(9.5),
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 0.8,
-                        color: Brand.primary,
+                        letterSpacing: 0.6,
+                        color: Colors.white,
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
 
-            // MATCHED Tag (Top Right)
-            Positioned(
-              top: a.s(8),
-              right: a.s(8),
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: a.s(8),
-                  vertical: a.s(3),
-                ),
-                decoration: BoxDecoration(
-                  color: Brand.discountBadgeBg,
-                  borderRadius: BorderRadius.circular(5),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Brand.discountBadgeBg.withValues(alpha: 0.25),
-                      blurRadius: 4,
-                      offset: const Offset(0, 1),
+            // Selection Checkbox (Top Right)
+            if (onToggle != null)
+              Positioned(
+                top: a.s(2),
+                right: a.s(2),
+                child: Semantics(
+                  checked: selected,
+                  label: selected ? 'Selected' : 'Not selected',
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onToggle,
+                    child: SizedBox(
+                      width: 48,
+                      height: 48,
+                      child: Center(
+                        child: Checkbox(
+                          value: selected,
+                          onChanged: (_) => onToggle?.call(),
+                          activeColor: Brand.accent,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                      ),
                     ),
-                  ],
-                ),
-                child: Text(
-                  'MATCHED',
-                  style: TextStyle(
-                    fontSize: a.s(9.5),
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.6,
-                    color: Colors.white,
                   ),
                 ),
               ),
-            ),
           ],
         ),
       ),

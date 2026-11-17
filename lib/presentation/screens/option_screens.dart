@@ -148,18 +148,20 @@ class StepsScreen extends StatelessWidget {
       ),
       child: OptionGrid(
         items: [
-          for (final step in routineSteps)
+          for (var i = 0; i < routineSteps.length; i++)
             OptionItem(
-              id: step.name,
-              label: s.step(step.name),
-              svgAsset: _stepSvg(step),
-              color: _stepColor(step),
+              id: routineSteps[i].name,
+              label: s.step(routineSteps[i].name),
+              svgAsset: _stepSvg(routineSteps[i]),
+              color: _stepColor(routineSteps[i]),
+              stepNumber: s.stepNumber(i + 1),
             ),
           OptionItem(
             id: 'wholeRoutine',
             label: s.t('wholeRoutine'),
             svgAsset: 'assets/icons/routine.svg',
             color: const Color(0xFF141414),
+            stepNumber: s.allSteps,
           ),
         ],
         selected: {

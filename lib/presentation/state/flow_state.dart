@@ -32,6 +32,58 @@ class KioskFlow extends ChangeNotifier {
   /// Currently selected brand tab on the results screen (null = Best match).
   String? selectedBrandTab;
 
+  /// Selected product IDs per results tab (null / empty string for Best match, lowercase brand name for brand tabs).
+  final Map<String, Set<String>> _selectedProductIdsByTab = {};
+
+  String _tabKey(String? brandTab) => (brandTab ?? '').trim().toLowerCase();
+
+  /// Checks if a product is selected on the given tab.
+  /// When a tab is first shown, all its products start selected.
+  bool isProductSelected(String? brandTab, String productId,
+      {Iterable<String>? allTabProductIds}) {
+    final key = _tabKey(brandTab);
+    if (!_selectedProductIdsByTab.containsKey(key)) {
+      if (allTabProductIds != null && allTabProductIds.isNotEmpty) {
+        _selectedProductIdsByTab[key] = allTabProductIds.toSet();
+      } else {
+        return true;
+      }
+    }
+    return _selectedProductIdsByTab[key]?.contains(productId) ?? true;
+  }
+
+  /// Toggles product selection on the given tab.
+  void toggleProductSelection(String? brandTab, String productId,
+      {required Iterable<String> allTabProductIds}) {
+    final key = _tabKey(brandTab);
+    final set = _selectedProductIdsByTab.putIfAbsent(
+        key, () => allTabProductIds.toSet());
+    if (set.contains(productId)) {
+      set.remove(productId);
+    } else {
+      set.add(productId);
+    }
+    notifyListeners();
+  }
+
+  /// Returns the set of selected product IDs for the given tab.
+  Set<String> selectedProductsForTab(String? brandTab,
+      {required Iterable<String> allTabProductIds}) {
+    final key = _tabKey(brandTab);
+    final existing = _selectedProductIdsByTab[key];
+    if (existing != null) return existing;
+    final initial = allTabProductIds.toSet();
+    if (initial.isNotEmpty) {
+      _selectedProductIdsByTab[key] = initial;
+    }
+    return initial;
+  }
+
+  /// Clears product selections across all tabs.
+  void clearProductSelections() {
+    _selectedProductIdsByTab.clear();
+  }
+
   void selectBrandTab(String? brand) {
     if (selectedBrandTab == brand) return;
     selectedBrandTab = brand;
@@ -48,11 +100,13 @@ class KioskFlow extends ChangeNotifier {
 
   void start() {
     selectedBrandTab = null;
+    clearProductSelections();
     _go(Stage.skin);
   }
 
   void startQuiz() {
     selectedBrandTab = null;
+    clearProductSelections();
     currentQuizNodeId = SkinQuiz.startNodeId;
     quizHistory.clear();
     _go(Stage.quizQuestion);
@@ -84,6 +138,7 @@ class KioskFlow extends ChangeNotifier {
 
   void applyQuizAndContinue() {
     if (quizResult == null) return;
+    clearProductSelections();
     skinType = quizResult!.base;
     sensitive = quizResult!.concern == 'sensitive';
     cameFromQuiz = true;
@@ -123,6 +178,7 @@ class KioskFlow extends ChangeNotifier {
 
   void chooseDifferentSkinType() {
     _clearQuizDerivedState();
+    clearProductSelections();
     sensitive = false;
     _go(Stage.skin);
   }
@@ -133,6 +189,7 @@ class KioskFlow extends ChangeNotifier {
       _clearQuizDerivedState();
       sensitive = false;
     }
+    clearProductSelections();
     skinType = id;
     notifyListeners();
   }
@@ -143,6 +200,7 @@ class KioskFlow extends ChangeNotifier {
     if (quizResult != null) {
       _clearQuizDerivedState();
     }
+    clearProductSelections();
     sensitive = !sensitive;
     notifyListeners();
   }
@@ -169,6 +227,7 @@ class KioskFlow extends ChangeNotifier {
 
   void toggleConcern(String id) {
     selectedBrandTab = null;
+    clearProductSelections();
     if (!concerns.remove(id)) {
       if (concerns.length >= maxConcerns) return;
       concerns.add(id);
@@ -184,12 +243,14 @@ class KioskFlow extends ChangeNotifier {
   void toggleStep(Step step) {
     if (!routineSteps.contains(step)) return;
     selectedBrandTab = null;
+    clearProductSelections();
     if (!steps.remove(step)) steps.add(step);
     notifyListeners();
   }
 
   void toggleBundle() {
     selectedBrandTab = null;
+    clearProductSelections();
     if (isWholeRoutine) {
       steps.clear();
     } else {
@@ -247,6 +308,7 @@ class KioskFlow extends ChangeNotifier {
     skinType = null;
     sensitive = false;
     selectedBrandTab = null;
+    clearProductSelections();
     quizResult = null;
     quizBaseResult = null;
     quizConcerns.clear();

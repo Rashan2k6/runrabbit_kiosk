@@ -9,11 +9,17 @@ concernsHelp,Choose up to {max}.,උපරිම {max}ක් තෝරන්න.
 counter,{n} of {max} chosen,{max}න් {n}ක් තෝරා ඇත,yes
 stepsTitle,Which steps do you need?,ඔබට අවශ්‍ය පියවර මොනවාද?,yes
 stepsHelp,"Choose one, several, or the whole routine.","එකක්, කිහිපයක් හෝ සියල්ල තොරන්න",yes
+stepNumber,STEP {n},පියවර {n},no
+allSteps,STEPS 1–5,පියවර 1–5,no
 wholeRoutine,Whole routine,සියළු පියවර,yes
 resultsTitle,Your suggested routine,ඔබට යෝජිත රටාව,yes
 resultsHelp,Ask our team if you would like to try any of these.,මේවා අත්හදා බැලීමට අවශ්‍ය නම් අපගේ කණ්ඩායමෙන් විමසන්න.,yes
 bestMatch,Best match,වඩාත් ගැලපෙන,no
 routineTotal,Routine total,මුළු මිල,no
+selectedCount,Selected {n} of {total},"තෝරාගත්: {total} න් {n}",no
+totalLabel,Total,මුළු මුදල,no
+selectToSeeTotal,Select products to see the total,මුළු මුදල බැලීමට නිෂ්පාදන තෝරන්න,no
+estimatedNote,Estimated total. Ask our team to complete your purchase.,ඇස්තමේන්තුගත මුළු මුදල. මිලදී ගැනීම සම්පූර්ණ කිරීමට අපගේ කණ්ඩායමෙන් විමසන්න.,no
 notInBrand,Not available in this brand,මෙම සන්නාමයේ නොමැත,no
 brandRoutineHint,Or choose a single brand's routine,නැතහොත් එක සන්නාමයක රුටිනයක් තෝරන්න,no
 back,Back,ආපසු,yes

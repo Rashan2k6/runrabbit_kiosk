@@ -48,6 +48,8 @@ class IdleScreen extends StatelessWidget {
                           s.t('tagline'),
                           textAlign: TextAlign.center,
                           style: TextStyle(
+                            fontFamily:
+                                s.isSinhala ? null : Brand.headingFontFamily,
                             fontSize: a.s(26),
                             fontWeight: FontWeight.w500,
                             letterSpacing: -0.2,

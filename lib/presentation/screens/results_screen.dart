@@ -59,13 +59,23 @@ class ResultsScreen extends StatelessWidget {
       }
     }
 
-    final currentTotal = activeBrandRoutine != null
-        ? activeBrandRoutine.totalPrice
-        : bestMatchRecs.fold<int>(0, (sum, r) => sum + r.product.price);
+    final currentTabProducts = activeBrandRoutine != null
+        ? activeBrandRoutine.items.map((r) => r.product).toList()
+        : bestMatchRecs.map((r) => r.product).toList();
+    final currentTabProductIds = currentTabProducts.map((p) => p.id).toList();
 
-    final currentItemCount = activeBrandRoutine != null
-        ? activeBrandRoutine.items.length
-        : bestMatchRecs.length;
+    final selectedProductIds = flow.selectedProductsForTab(
+      activeBrandRoutine?.brand,
+      allTabProductIds: currentTabProductIds,
+    );
+
+    final selectedProducts = currentTabProducts
+        .where((p) => selectedProductIds.contains(p.id))
+        .toList();
+    final selectedCount = selectedProducts.length;
+    final totalCount = currentTabProducts.length;
+    final total = selectedProducts.fold<int>(0, (sum, p) => sum + p.price);
+    final hasFrom = selectedProducts.any((p) => p.priceFrom);
 
     final gridChildren = <Widget>[];
     if (activeBrandRoutine != null) {
@@ -75,12 +85,19 @@ class ResultsScreen extends StatelessWidget {
         } else {
           for (final rec in activeBrandRoutine.items
               .where((r) => r.product.step == step)) {
+            final isSelected = selectedProductIds.contains(rec.product.id);
             gridChildren.add(
               ProductCard(
                 rec: rec,
                 skinType: skin,
                 sensitive: flow.sensitive,
                 s: s,
+                selected: isSelected,
+                onToggle: () => flow.toggleProductSelection(
+                  activeBrandRoutine?.brand,
+                  rec.product.id,
+                  allTabProductIds: currentTabProductIds,
+                ),
               ),
             );
           }
@@ -88,12 +105,19 @@ class ResultsScreen extends StatelessWidget {
       }
     } else {
       for (final rec in bestMatchRecs) {
+        final isSelected = selectedProductIds.contains(rec.product.id);
         gridChildren.add(
           ProductCard(
             rec: rec,
             skinType: skin,
             sensitive: flow.sensitive,
             s: s,
+            selected: isSelected,
+            onToggle: () => flow.toggleProductSelection(
+              activeBrandRoutine?.brand,
+              rec.product.id,
+              allTabProductIds: currentTabProductIds,
+            ),
           ),
         );
       }
@@ -106,6 +130,15 @@ class ResultsScreen extends StatelessWidget {
       s: s,
       title: s.t('resultsTitle'),
       subtitle: s.t('resultsHelp'),
+      bottomBar: _ResultsBottomBar(
+        flow: flow,
+        s: s,
+        a: a,
+        selectedCount: selectedCount,
+        totalCount: totalCount,
+        total: total,
+        hasFrom: hasFrom,
+      ),
       child: LayoutBuilder(
         builder: (context, box) {
           return SingleChildScrollView(
@@ -137,79 +170,26 @@ class ResultsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(Brand.radius),
                     border: Border.all(color: Brand.outline, width: 1.2),
                   ),
-                  child: Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: a.s(12),
-                    runSpacing: a.s(8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.auto_awesome,
-                            color: Brand.accent,
-                            size: a.s(20),
-                          ),
-                          SizedBox(width: a.s(8)),
-                          Text(
-                            activeBrandRoutine != null
-                                ? '${activeBrandRoutine.brand} Routine'
-                                : '${selectedSkinLabels.join(' + ')} Skin Routine',
-                            style: TextStyle(
-                              fontSize: a.s(15),
-                              fontWeight: FontWeight.w800,
-                              color: Brand.primary,
-                            ),
-                          ),
-                        ],
+                      Icon(
+                        Icons.auto_awesome,
+                        color: Brand.accent,
+                        size: a.s(20),
                       ),
-                      Wrap(
-                        spacing: a.s(8),
-                        runSpacing: a.s(6),
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: a.s(12),
-                              vertical: a.s(4),
-                            ),
-                            decoration: BoxDecoration(
-                              color: Brand.surfaceSubtle,
-                              borderRadius:
-                                  BorderRadius.circular(Brand.pillRadius),
-                              border: Border.all(color: Brand.outlineLight),
-                            ),
-                            child: Text(
-                              '$currentItemCount products curated',
-                              style: TextStyle(
-                                fontSize: a.s(13),
-                                fontWeight: FontWeight.w600,
-                                color: Brand.mutedText,
-                              ),
-                            ),
+                      SizedBox(width: a.s(8)),
+                      Expanded(
+                        child: Text(
+                          activeBrandRoutine != null
+                              ? '${activeBrandRoutine.brand} Routine'
+                              : '${selectedSkinLabels.join(' + ')} Skin Routine',
+                          style: TextStyle(
+                            fontSize: a.s(15),
+                            fontWeight: FontWeight.w800,
+                            color: Brand.primary,
                           ),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: a.s(12),
-                              vertical: a.s(4),
-                            ),
-                            decoration: BoxDecoration(
-                              color: Brand.surfaceSubtle,
-                              borderRadius:
-                                  BorderRadius.circular(Brand.pillRadius),
-                              border: Border.all(color: Brand.outlineLight),
-                            ),
-                            child: Text(
-                              '${s.t('routineTotal')}: ${formatLkr(currentTotal, s: s)}',
-                              style: TextStyle(
-                                fontSize: a.s(13),
-                                fontWeight: FontWeight.w700,
-                                color: Brand.primary,
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ],
                   ),
@@ -258,25 +238,6 @@ class ResultsScreen extends StatelessWidget {
                       SizedBox(height: a.s(16)),
                       _EmptyStepMessage(step: step, s: s, a: a),
                     ],
-                  SizedBox(height: a.s(12)),
-                  // Routine Total under the products
-                  Container(
-                    alignment: Alignment.centerRight,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: a.s(4),
-                      vertical: a.s(6),
-                    ),
-                    child: Text(
-                      '${s.t('routineTotal')}: ${formatLkr(currentTotal, s: s)}',
-                      softWrap: true,
-                      style: TextStyle(
-                        fontSize: a.s(16),
-                        fontWeight: FontWeight.w800,
-                        color: Brand.primary,
-                        height: s.lineHeight(),
-                      ),
-                    ),
-                  ),
                 ],
 
                 SizedBox(height: a.s(20)),
@@ -559,6 +520,182 @@ class _RecommendationGrid extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+class _ResultsBottomBar extends StatelessWidget {
+  const _ResultsBottomBar({
+    required this.flow,
+    required this.s,
+    required this.a,
+    required this.selectedCount,
+    required this.totalCount,
+    required this.total,
+    required this.hasFrom,
+  });
+
+  final KioskFlow flow;
+  final Strings s;
+  final Adaptive a;
+  final int selectedCount;
+  final int totalCount;
+  final int total;
+  final bool hasFrom;
+
+  @override
+  Widget build(BuildContext context) {
+    final isLandscape =
+        MediaQuery.sizeOf(context).width > MediaQuery.sizeOf(context).height;
+
+    final backButton = OutlinedButton(
+      onPressed: flow.back,
+      style: OutlinedButton.styleFrom(
+        side: const BorderSide(
+          color: Brand.outline,
+          width: 1.4,
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: a.s(16),
+          vertical: a.s(10),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.arrow_back_rounded,
+            size: a.s(18),
+            color: Brand.primary,
+          ),
+          SizedBox(width: a.s(4)),
+          Text(s.t('back')),
+        ],
+      ),
+    );
+
+    final startOverButton = TextButton(
+      onPressed: flow.reset,
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.symmetric(
+          horizontal: a.s(12),
+          vertical: a.s(10),
+        ),
+      ),
+      child: Text(s.t('startOver')),
+    );
+
+    final estimatedNoteWidget = Text(
+      s.t('estimatedNote'),
+      textAlign: isLandscape ? TextAlign.end : TextAlign.start,
+      softWrap: true,
+      style: TextStyle(
+        fontSize: a.s(11),
+        color: Brand.mutedText,
+        height: 1.25,
+      ),
+    );
+
+    final Widget totalWidget;
+    if (selectedCount == 0) {
+      totalWidget = Text(
+        s.t('selectToSeeTotal'),
+        textAlign: isLandscape ? TextAlign.end : TextAlign.start,
+        softWrap: true,
+        style: TextStyle(
+          fontSize: a.s(14),
+          fontWeight: FontWeight.w600,
+          color: Brand.mutedText,
+        ),
+      );
+    } else {
+      final countText = s.t('selectedCount', {
+        'n': '$selectedCount',
+        'total': '$totalCount',
+      });
+      final priceString = formatLkr(total, from: hasFrom, s: s);
+      final totalString = '${s.t('totalLabel')}: $priceString';
+
+      totalWidget = Wrap(
+        alignment: isLandscape ? WrapAlignment.end : WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: a.s(10),
+        runSpacing: a.s(2),
+        children: [
+          Text(
+            countText,
+            style: TextStyle(
+              fontSize: a.s(13),
+              fontWeight: FontWeight.w600,
+              color: Brand.mutedText,
+            ),
+          ),
+          Text(
+            totalString,
+            style: TextStyle(
+              fontSize: a.s(20),
+              fontWeight: FontWeight.w800,
+              color: Brand.primary,
+              letterSpacing: -0.3,
+            ),
+          ),
+        ],
+      );
+    }
+
+    return Container(
+      padding: EdgeInsets.only(top: a.s(12)),
+      decoration: const BoxDecoration(
+        border: Border(
+          top: BorderSide(color: Brand.outlineLight, width: 1.2),
+        ),
+      ),
+      child: isLandscape
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Wrap(
+                  spacing: a.s(10),
+                  runSpacing: a.s(6),
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    backButton,
+                    startOverButton,
+                  ],
+                ),
+                SizedBox(width: a.s(12)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      totalWidget,
+                      SizedBox(height: a.s(2)),
+                      estimatedNoteWidget,
+                    ],
+                  ),
+                ),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                totalWidget,
+                SizedBox(height: a.s(2)),
+                estimatedNoteWidget,
+                SizedBox(height: a.s(10)),
+                Wrap(
+                  spacing: a.s(10),
+                  runSpacing: a.s(8),
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    backButton,
+                    startOverButton,
+                  ],
+                ),
+              ],
+            ),
     );
   }
 }

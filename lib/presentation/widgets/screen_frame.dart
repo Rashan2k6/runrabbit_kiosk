@@ -21,6 +21,7 @@ class ScreenFrame extends StatelessWidget {
     this.subtitle,
     required this.child,
     this.primary,
+    this.bottomBar,
   });
 
   final KioskFlow flow;
@@ -31,6 +32,9 @@ class ScreenFrame extends StatelessWidget {
 
   /// The one main action of the screen (optional).
   final Widget? primary;
+
+  /// Optional custom bottom bar (e.g. for Results screen).
+  final Widget? bottomBar;
 
   int _currentStep() {
     switch (flow.stage) {
@@ -184,6 +188,7 @@ class ScreenFrame extends StatelessWidget {
                 title,
                 softWrap: true,
                 style: TextStyle(
+                  fontFamily: s.isSinhala ? null : Brand.headingFontFamily,
                   fontSize: a.s(32),
                   fontWeight: FontWeight.w800,
                   color: Brand.primary,
@@ -212,9 +217,12 @@ class ScreenFrame extends StatelessWidget {
               SizedBox(height: a.s(14)),
 
               // Bottom Actions Bar
-              Container(
-                padding: EdgeInsets.only(top: a.s(14)),
-                decoration: const BoxDecoration(
+              if (bottomBar != null)
+                bottomBar!
+              else
+                Container(
+                  padding: EdgeInsets.only(top: a.s(14)),
+                  decoration: const BoxDecoration(
                   border: Border(
                     top: BorderSide(color: Brand.outlineLight, width: 1.2),
                   ),

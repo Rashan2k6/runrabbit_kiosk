@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../app/brand.dart';
 
-/// The official RunRabbit logo typography:
-/// "RUN" in bold/black weight (`w900`) and "RABBIT" in clean regular weight (`w400`).
+/// The official RunRabbit brand logo.
+///
+/// Displays the official brand logo image (`assets/images/runrabbit_logo.png`)
+/// sized to [fontSize] with optional [color] tinting and [alignment].
 class BrandLogo extends StatelessWidget {
   const BrandLogo({
     super.key,
@@ -18,27 +20,26 @@ class BrandLogo extends StatelessWidget {
   final Color color;
   final TextAlign? textAlign;
 
+  Alignment get _alignment {
+    if (textAlign == TextAlign.center) {
+      return Alignment.center;
+    }
+    if (textAlign == TextAlign.right || textAlign == TextAlign.end) {
+      return Alignment.centerRight;
+    }
+    return Alignment.centerLeft;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Text.rich(
-      const TextSpan(
-        children: [
-          TextSpan(
-            text: 'RUN',
-            style: TextStyle(fontWeight: FontWeight.w900),
-          ),
-          TextSpan(
-            text: 'RABBIT',
-            style: TextStyle(fontWeight: FontWeight.w400),
-          ),
-        ],
-      ),
-      textAlign: textAlign,
-      style: TextStyle(
-        fontSize: fontSize,
-        letterSpacing: letterSpacing,
-        color: color,
-      ),
+    return Image.asset(
+      'assets/images/runrabbit_logo.png',
+      height: fontSize,
+      fit: BoxFit.contain,
+      alignment: _alignment,
+      color: color,
+      colorBlendMode: BlendMode.srcIn,
+      semanticLabel: Brand.name,
     );
   }
 }

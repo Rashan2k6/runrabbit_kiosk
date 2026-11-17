@@ -8,6 +8,7 @@ import 'brand.dart';
 class Strings {
   const Strings(this.lang);
   final String lang;
+  bool get isSinhala => lang == 'si';
 
   String t(String key, [Map<String, String> args = const {}]) {
     var value = (lang == 'si' ? _si[key] : null) ?? _en[key] ?? key;
@@ -20,6 +21,8 @@ class Strings {
   String concern(String id) => t('concern.$id');
   String concernSub(String id) => t('concernSub.$id');
   String step(String name) => t('step.$name');
+  String stepNumber(int n) => t('stepNumber', {'n': '$n'});
+  String get allSteps => t('allSteps');
 
   String get otherLanguageName => lang == 'en' ? 'සිංහල' : 'English';
 
@@ -47,11 +50,17 @@ const _en = <String, String>{
   'counter': '{n} of {max} chosen',
   'stepsTitle': 'Which steps do you need?',
   'stepsHelp': 'Choose one, several, or the whole routine.',
+  'stepNumber': 'STEP {n}',
+  'allSteps': 'STEPS 1–5',
   'wholeRoutine': 'Whole routine',
   'resultsTitle': 'Your suggested routine',
   'resultsHelp': 'Ask our team if you would like to try any of these.',
   'bestMatch': 'Best match',
   'routineTotal': 'Routine total',
+  'selectedCount': 'Selected {n} of {total}',
+  'totalLabel': 'Total',
+  'selectToSeeTotal': 'Select products to see the total',
+  'estimatedNote': 'Estimated total. Ask our team to complete your purchase.',
   'notInBrand': 'Not available in this brand',
   'brandRoutineHint': "Or choose a single brand's routine",
   'back': 'Back',
@@ -155,11 +164,17 @@ const _si = <String, String>{
   'counter': '{max}න් {n}ක් තෝරා ඇත',
   'stepsTitle': 'ඔබට අවශ්‍ය පියවර මොනවාද?',
   'stepsHelp': 'එකක්, කිහිපයක් හෝ සියල්ල තොරන්න',
+  'stepNumber': 'පියවර {n}', // TODO native speaker review
+  'allSteps': 'පියවර 1–5', // TODO native speaker review
   'wholeRoutine': 'සියළු පියවර',
   'resultsTitle': 'ඔබට යෝජිත රටාව',
   'resultsHelp': 'මේවා අත්හදා බැලීමට අවශ්‍ය නම් අපගේ කණ්ඩායමෙන් විමසන්න.',
   'bestMatch': 'වඩාත් ගැලපෙන', // TODO native speaker review
   'routineTotal': 'මුළු මිල', // TODO native speaker review
+  'selectedCount': 'තෝරාගත්: {total} න් {n}', // TODO native speaker review
+  'totalLabel': 'මුළු මුදල', // TODO native speaker review
+  'selectToSeeTotal': 'මුළු මුදල බැලීමට නිෂ්පාදන තෝරන්න', // TODO native speaker review
+  'estimatedNote': 'ඇස්තමේන්තුගත මුළු මුදල. මිලදී ගැනීම සම්පූර්ණ කිරීමට අපගේ කණ්ඩායමෙන් විමසන්න.', // TODO native speaker review
   'notInBrand': 'මෙම සන්නාමයේ නොමැත', // TODO native speaker review
   'brandRoutineHint': 'නැතහොත් එක සන්නාමයක රුටිනයක් තෝරන්න', // TODO native speaker review
   'back': 'ආපසු',

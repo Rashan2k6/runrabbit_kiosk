@@ -58,6 +58,14 @@ void main() {
     expect(find.text(s.step('sunscreen')), findsOneWidget);
     expect(find.text(s.t('wholeRoutine')), findsOneWidget);
 
+    // Verify step number badges
+    expect(find.text('STEP 1'), findsOneWidget);
+    expect(find.text('STEP 2'), findsOneWidget);
+    expect(find.text('STEP 3'), findsOneWidget);
+    expect(find.text('STEP 4'), findsOneWidget);
+    expect(find.text('STEP 5'), findsOneWidget);
+    expect(find.text('STEPS 1–5'), findsOneWidget);
+
     // Verify SVG pictures are rendered
     expect(find.byType(SvgPicture), findsNWidgets(6));
 
@@ -89,6 +97,14 @@ void main() {
     expect(find.text(s.step('sunscreen')), findsOneWidget);
     expect(find.text(s.t('wholeRoutine')), findsOneWidget);
 
+    // Verify step number badges
+    expect(find.text('STEP 1'), findsOneWidget);
+    expect(find.text('STEP 2'), findsOneWidget);
+    expect(find.text('STEP 3'), findsOneWidget);
+    expect(find.text('STEP 4'), findsOneWidget);
+    expect(find.text('STEP 5'), findsOneWidget);
+    expect(find.text('STEPS 1–5'), findsOneWidget);
+
     // Verify grid height is large in portrait
     final gridFinder = find.byType(OptionGrid);
     final gridBox = tester.renderObject(gridFinder) as RenderBox;
@@ -101,5 +117,46 @@ void main() {
     await tester.tap(find.text(s.t('seeResults')));
     await tester.pumpAndSettle();
     expect(find.text(s.t('resultsTitle')), findsOneWidget);
+  });
+
+  testWidgets('StepsScreen displays step number badges in Sinhala',
+      (tester) async {
+    const si = Strings('si');
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(KioskApp(repository: _FakeRepo()));
+    await tester.pumpAndSettle();
+
+    // Switch to Sinhala
+    await tester.tap(find.text('සිංහල'));
+    await tester.pumpAndSettle();
+
+    // Welcome -> Skin
+    await tester.tap(find.text(si.t('touchStart')));
+    await tester.pumpAndSettle();
+
+    // Skin -> Concerns
+    await tester.tap(find.text(si.skin('oily')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(si.t('continue')));
+    await tester.pumpAndSettle();
+
+    // Concerns -> Steps
+    await tester.tap(find.text(si.concern('acne')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(si.t('next')));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(OptionGrid), findsOneWidget);
+
+    // Verify Sinhala step number badges
+    expect(find.text('පියවර 1'), findsOneWidget);
+    expect(find.text('පියවර 2'), findsOneWidget);
+    expect(find.text('පියවර 3'), findsOneWidget);
+    expect(find.text('පියවර 4'), findsOneWidget);
+    expect(find.text('පියවර 5'), findsOneWidget);
+    expect(find.text('පියවර 1–5'), findsOneWidget);
   });
 }
