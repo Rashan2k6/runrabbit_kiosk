@@ -36,6 +36,7 @@ class ProductCard extends StatelessWidget {
     required this.s,
     this.selected = true,
     this.onToggle,
+    this.customStepLabel,
   });
 
   final Recommendation rec;
@@ -44,6 +45,7 @@ class ProductCard extends StatelessWidget {
   final Strings s;
   final bool selected;
   final VoidCallback? onToggle;
+  final String? customStepLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +102,7 @@ class ProductCard extends StatelessWidget {
             s: s,
             selected: selected,
             onToggle: onToggle,
+            customStepLabel: customStepLabel,
           ),
 
           // 2. Product Details Section
@@ -373,12 +376,14 @@ class _ProductImageHero extends StatelessWidget {
     required this.s,
     this.selected = true,
     this.onToggle,
+    this.customStepLabel,
   });
 
   final domain.Product product;
   final Strings s;
   final bool selected;
   final VoidCallback? onToggle;
+  final String? customStepLabel;
 
   String _stepNumber() {
     switch (product.step) {
@@ -516,7 +521,8 @@ class _ProductImageHero extends StatelessWidget {
                         SizedBox(width: a.s(5)),
                         Flexible(
                           child: Text(
-                            '${_stepNumber()} · ${s.step(product.step.name).toUpperCase()}',
+                            customStepLabel ??
+                                '${_stepNumber()} · ${s.step(product.step.name).toUpperCase()}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

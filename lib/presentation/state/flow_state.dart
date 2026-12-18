@@ -29,13 +29,31 @@ class KioskFlow extends ChangeNotifier {
   final Set<Step> steps = {};
   String lang = 'en';
 
+  /// Current product catalog (starts with bundled data, replaced when live feed applies).
+  List<Product> products = const [];
+
+  /// Timestamp of the last applied live price/stock update, or null if using bundled data only.
+  DateTime? pricesUpdatedAt;
+
+  void setProducts(List<Product> next, {DateTime? updatedAt}) {
+    products = List<Product>.unmodifiable(next);
+    if (updatedAt != null) {
+      pricesUpdatedAt = updatedAt;
+    }
+    notifyListeners();
+  }
+
+  /// Whether the customer has enabled double cleansing (oil cleanser + water cleanser).
+  bool doubleCleanse = false;
+
   /// Currently selected brand tab on the results screen (null = Best match).
   String? selectedBrandTab;
 
   /// Selected product IDs per results tab (null / empty string for Best match, lowercase brand name for brand tabs).
   final Map<String, Set<String>> _selectedProductIdsByTab = {};
 
-  String _tabKey(String? brandTab) => (brandTab ?? '').trim().toLowerCase();
+  String _tabKey(String? brandTab) =>
+      '${doubleCleanse ? 'dc_' : 'sc_'}${(brandTab ?? '').trim().toLowerCase()}';
 
   /// Checks if a product is selected on the given tab.
   /// When a tab is first shown, all its products start selected.
@@ -90,6 +108,12 @@ class KioskFlow extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setDoubleCleanse(bool value) {
+    if (doubleCleanse == value) return;
+    doubleCleanse = value;
+    notifyListeners();
+  }
+
   // Quiz state
   SkinQuizResult? quizResult;
   String? quizBaseResult;
@@ -100,6 +124,7 @@ class KioskFlow extends ChangeNotifier {
 
   void start() {
     selectedBrandTab = null;
+    doubleCleanse = false;
     clearProductSelections();
     _go(Stage.skin);
   }
@@ -307,6 +332,7 @@ class KioskFlow extends ChangeNotifier {
     stage = Stage.idle;
     skinType = null;
     sensitive = false;
+    doubleCleanse = false;
     selectedBrandTab = null;
     clearProductSelections();
     quizResult = null;

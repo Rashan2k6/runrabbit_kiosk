@@ -590,4 +590,236 @@ void main() {
     expect(yRoutine.items.any((i) => i.product.step == Step.sunscreen), isFalse);
     expect(yRoutine.items.every((i) => i.product.brand == 'Brand Y'), isTrue);
   });
+
+  group('Double Cleanse and Cleanse Type', () {
+    final testCleansers = [
+      const Product(
+        id: 'c-water-1',
+        name: 'Gentle Water Foam Cleanser',
+        brand: 'BrandAlpha',
+        step: Step.cleanser,
+        cleanseType: 'water',
+        price: 2000,
+        inStock: true,
+        skinTypes: ['all'],
+        concerns: {'acne': 2},
+        keyIngredients: [],
+        avoidSkinTypes: [],
+      ),
+      const Product(
+        id: 'c-water-2',
+        name: 'Deep Bubble Foam Cleanser',
+        brand: 'BrandAlpha',
+        step: Step.cleanser,
+        cleanseType: 'water',
+        price: 2500,
+        inStock: true,
+        skinTypes: ['all'],
+        concerns: {'acne': 3},
+        keyIngredients: [],
+        avoidSkinTypes: [],
+      ),
+      const Product(
+        id: 'c-water-3',
+        name: 'Acnience Pack Foam Cleanser',
+        brand: 'BrandAlpha',
+        step: Step.cleanser,
+        cleanseType: 'water',
+        price: 2800,
+        inStock: true,
+        skinTypes: ['all'],
+        concerns: {'acne': 1},
+        keyIngredients: [],
+        avoidSkinTypes: [],
+      ),
+      const Product(
+        id: 'c-oil-1',
+        name: 'Soothing Deep Cleansing Oil',
+        brand: 'BrandAlpha',
+        step: Step.cleanser,
+        cleanseType: 'oil',
+        price: 3500,
+        inStock: true,
+        skinTypes: ['all'],
+        concerns: {'acne': 2},
+        keyIngredients: [],
+        avoidSkinTypes: [],
+      ),
+      const Product(
+        id: 'c-oil-avoid',
+        name: 'Active Cleansing Oil with Retinol',
+        brand: 'BrandAlpha',
+        step: Step.cleanser,
+        cleanseType: 'oil',
+        price: 3000,
+        inStock: true,
+        skinTypes: ['all'],
+        concerns: {'acne': 3},
+        keyIngredients: [],
+        avoidSkinTypes: ['sensitive'],
+      ),
+      const Product(
+        id: 'c-oil-sold-out',
+        name: 'Sold Out Cleansing Oil',
+        brand: 'BrandAlpha',
+        step: Step.cleanser,
+        cleanseType: 'oil',
+        price: 1500,
+        inStock: false,
+        skinTypes: ['all'],
+        concerns: {'acne': 3},
+        keyIngredients: [],
+        avoidSkinTypes: [],
+      ),
+      const Product(
+        id: 'c-exfoliant',
+        name: 'Matcha Toning Peeling Gel',
+        brand: 'BrandAlpha',
+        step: Step.cleanser,
+        cleanseType: 'exfoliant',
+        price: 3200,
+        inStock: true,
+        skinTypes: ['all'],
+        concerns: {'acne': 3},
+        keyIngredients: [],
+        avoidSkinTypes: [],
+      ),
+      // BrandBeta with no oil cleanser
+      const Product(
+        id: 'b-water',
+        name: 'BrandBeta Water Cleanser',
+        brand: 'BrandBeta',
+        step: Step.cleanser,
+        cleanseType: 'water',
+        price: 2100,
+        inStock: true,
+        skinTypes: ['all'],
+        concerns: {'acne': 2},
+        keyIngredients: [],
+        avoidSkinTypes: [],
+      ),
+      const Product(
+        id: 'b-toner',
+        name: 'BrandBeta Toner',
+        brand: 'BrandBeta',
+        step: Step.toner,
+        price: 2200,
+        inStock: true,
+        skinTypes: ['all'],
+        concerns: {'acne': 2},
+        keyIngredients: [],
+        avoidSkinTypes: [],
+      ),
+      const Product(
+        id: 'b-serum',
+        name: 'BrandBeta Serum',
+        brand: 'BrandBeta',
+        step: Step.serum,
+        price: 2300,
+        inStock: true,
+        skinTypes: ['all'],
+        concerns: {'acne': 2},
+        keyIngredients: [],
+        avoidSkinTypes: [],
+      ),
+      const Product(
+        id: 'b-moist',
+        name: 'BrandBeta Moisturiser',
+        brand: 'BrandBeta',
+        step: Step.moisturiser,
+        price: 2400,
+        inStock: true,
+        skinTypes: ['all'],
+        concerns: {'acne': 2},
+        keyIngredients: [],
+        avoidSkinTypes: [],
+      ),
+    ];
+
+    test('Oil and exfoliant cleansers never appear when doubleCleanse is off', () {
+      final res = RecommendationEngine.recommend(
+        products: testCleansers,
+        skinType: 'oily',
+        concerns: {'acne'},
+        steps: {Step.cleanser},
+        doubleCleanse: false,
+      );
+
+      final types = res.recommendations.map((r) => r.product.cleanseType).toSet();
+      expect(types, equals({'water'}));
+      expect(res.recommendations.any((r) => r.product.cleanseType == 'oil'), isFalse);
+      expect(res.recommendations.any((r) => r.product.cleanseType == 'exfoliant'), isFalse);
+    });
+
+    test('Exfoliants never appear at all, even when doubleCleanse is on', () {
+      final res = RecommendationEngine.recommend(
+        products: testCleansers,
+        skinType: 'oily',
+        concerns: {'acne'},
+        steps: {Step.cleanser},
+        doubleCleanse: true,
+      );
+
+      expect(res.recommendations.any((r) => r.product.cleanseType == 'exfoliant'), isFalse);
+    });
+
+    test('With doubleCleanse on, one oil cleanser appears before the water cleanser', () {
+      final res = RecommendationEngine.recommend(
+        products: testCleansers,
+        skinType: 'oily',
+        concerns: {'acne'},
+        steps: {Step.cleanser},
+        doubleCleanse: true,
+      );
+
+      expect(res.recommendations.first.product.cleanseType, equals('oil'));
+      expect(res.recommendations.first.product.id, equals('c-oil-avoid'));
+      expect(res.recommendations.skip(1).every((r) => r.product.cleanseType == 'water'), isTrue);
+    });
+
+    test('Sold-out or avoided oils are skipped when doubleCleanse is on', () {
+      final res = RecommendationEngine.recommend(
+        products: testCleansers,
+        skinType: 'oily',
+        concerns: {'acne'},
+        steps: {Step.cleanser},
+        sensitive: true, // c-oil-avoid avoids sensitive
+        doubleCleanse: true,
+      );
+
+      expect(res.recommendations.first.product.cleanseType, equals('oil'));
+      expect(res.recommendations.first.product.id, equals('c-oil-1'));
+    });
+
+    test('Single-step selection of cleanser returns up to 3 water cleansers + 1 oil cleanser', () {
+      final res = RecommendationEngine.recommend(
+        products: testCleansers,
+        skinType: 'oily',
+        concerns: {'acne'},
+        steps: {Step.cleanser},
+        doubleCleanse: true,
+      );
+
+      final oilRecs = res.recommendations.where((r) => r.product.cleanseType == 'oil').toList();
+      final waterRecs = res.recommendations.where((r) => r.product.cleanseType == 'water').toList();
+      expect(oilRecs.length, equals(1));
+      expect(waterRecs.length, equals(3));
+      expect(res.recommendations.length, equals(4));
+    });
+
+    test('recommendByBrand: brand without an oil cleanser still qualifies and shows missing slot', () {
+      final brandRoutines = RecommendationEngine.recommendByBrand(
+        products: testCleansers,
+        skinType: 'oily',
+        concerns: {'acne'},
+        steps: {Step.cleanser, Step.toner, Step.serum, Step.moisturiser},
+        doubleCleanse: true,
+      );
+
+      final bRoutine = brandRoutines.firstWhere((b) => b.brand == 'BrandBeta');
+      expect(bRoutine.missingSteps, isEmpty);
+      expect(bRoutine.missingOilCleanser, isTrue);
+      expect(bRoutine.items.any((r) => r.product.cleanseType == 'oil'), isFalse);
+    });
+  });
 }

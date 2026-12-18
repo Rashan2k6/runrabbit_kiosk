@@ -1,25 +1,30 @@
 {
  "source": "products_export_1.csv",
- "generated": "2026-11-04",
+ "generated": "2026-11-18",
  "products": [
   {
    "id": "centellian24-madeca-acnience-pore-pack-cleanser",
    "name": "Centellian24 Madeca Acnience Pore Pack Cleanser",
    "brand": "Centellian24",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "120ml",
    "inStock": true,
    "skinTypes": [
     "combination",
-    "oily"
+    "oily",
+    "sensitive"
    ],
-   "avoidSkinTypes": [],
+   "avoidSkinTypes": [
+    "dry"
+   ],
    "concerns": {
     "acne": 3,
     "pores": 3,
-    "redness": 2
+    "dullness": 1,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -44,6 +49,7 @@
    "name": "Centellian24 Madeca Amino Acid Cleansing Foam",
    "brand": "Centellian24",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 5990,
    "priceFrom": false,
    "size": "160g",
@@ -56,6 +62,7 @@
     "acne": 1,
     "pores": 1,
     "dullness": 1,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -80,6 +87,7 @@
    "name": "Centellian24 Madeca Deep Cleansing Oil",
    "brand": "Centellian24",
    "step": "cleanser",
+   "cleanseType": "oil",
    "price": 7790,
    "priceFrom": false,
    "size": "200ml",
@@ -89,8 +97,10 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
+    "acne": 1,
     "pores": 3,
+    "dullness": 1,
+    "dryness": 2,
     "redness": 2
    },
    "keyIngredients": [
@@ -115,21 +125,23 @@
    "name": "Centellian24 Madeca Homme Cleansing Foam",
    "brand": "Centellian24",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 5990,
    "priceFrom": false,
    "size": "120ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily"
    ],
    "avoidSkinTypes": [
-    "sensitive"
+    "dry"
    ],
    "concerns": {
-    "acne": 3,
+    "acne": 2,
     "pores": 3,
-    "pigmentation": 2,
-    "dullness": 2,
+    "dullness": 1,
+    "dryness": 1,
     "redness": 2
    },
    "keyIngredients": [
@@ -139,7 +151,7 @@
     "Matcha"
    ],
    "note": {
-    "en": "May cause dryness or stinging. Avoid the eye area. Always use sunscreen."
+    "en": "Avoid the eye area."
    },
    "shelf": "",
    "benefit": {
@@ -157,6 +169,7 @@
    "name": "Centellian24 Madeca Matcha Pore Cleansing Oil",
    "brand": "Centellian24",
    "step": "cleanser",
+   "cleanseType": "oil",
    "price": 9790,
    "priceFrom": false,
    "size": "200ml",
@@ -166,8 +179,10 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 3,
+    "acne": 2,
     "pores": 3,
+    "dullness": 1,
+    "dryness": 2,
     "redness": 2
    },
    "keyIngredients": [
@@ -193,21 +208,21 @@
    "name": "Centellian24 Madeca Matcha Toning Peeling Gel | Gentle Exfoliating & Brightening Care",
    "brand": "Centellian24",
    "step": "cleanser",
+   "cleanseType": "exfoliant",
    "price": 9290,
    "priceFrom": false,
    "size": "150ml",
    "inStock": true,
    "skinTypes": [
-    "combination",
-    "oily"
+    "all"
    ],
-   "avoidSkinTypes": [
-    "sensitive"
-   ],
+   "avoidSkinTypes": [],
    "concerns": {
-    "acne": 3,
+    "acne": 1,
     "pores": 3,
     "pigmentation": 2,
+    "dullness": 3,
+    "dryness": 2,
     "redness": 2
    },
    "keyIngredients": [
@@ -217,7 +232,7 @@
     "Centella"
    ],
    "note": {
-    "en": "May cause dryness or stinging. Avoid the eye area. Always use sunscreen."
+    "en": "Avoid the eye area. Use 1-2 times a week."
    },
    "shelf": "",
    "benefit": {
@@ -235,10 +250,11 @@
    "name": "Centellian24 Madeca PHA Cleansing Pad",
    "brand": "Centellian24",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
-   "size": "",
-   "inStock": true,
+   "size": "60 Pads",
+   "inStock": false,
    "skinTypes": [
     "all"
    ],
@@ -246,7 +262,9 @@
    "concerns": {
     "acne": 2,
     "pores": 3,
+    "pigmentation": 1,
     "dullness": 2,
+    "dryness": 2,
     "redness": 3
    },
    "keyIngredients": [
@@ -270,17 +288,21 @@
    "id": "centellian24-real-green-pore-nose-pack",
    "name": "Centellian24 Real Green Pore Nose Pack",
    "brand": "Centellian24",
-   "step": "cleanser",
+   "step": "mask",
+   "cleanseType": "water",
    "price": 4990,
    "priceFrom": false,
-   "size": "",
-   "inStock": true,
+   "size": "5 Sets",
+   "inStock": false,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily"
    ],
-   "avoidSkinTypes": [],
+   "avoidSkinTypes": [
+    "sensitive"
+   ],
    "concerns": {
-    "acne": 3,
+    "acne": 2,
     "pores": 3,
     "redness": 2
    },
@@ -290,7 +312,9 @@
     "Centella",
     "Niacinamide"
    ],
-   "note": {},
+   "note": {
+    "en": "Do not use on broken or irritated skin. Use 1-2 times weekly."
+   },
    "shelf": "",
    "benefit": {
     "en": "Deep-clean nose pore strip with Centella Extract and bamboo charcoal."
@@ -307,6 +331,7 @@
    "name": "Face Republic Blooming Rose Melt & Remove Pore Cleansing Oil",
    "brand": "Face Republic",
    "step": "cleanser",
+   "cleanseType": "oil",
    "price": 7990,
    "priceFrom": false,
    "size": "150ml",
@@ -316,7 +341,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pores": 1
+    "acne": 1,
+    "pores": 3,
+    "dullness": 1,
+    "dryness": 2,
+    "redness": 1
    },
    "keyIngredients": [],
    "note": {},
@@ -336,20 +365,26 @@
    "name": "Face Republic Calming Salicylic Acid Cleanser",
    "brand": "Face Republic",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "100ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily",
+    "sensitive"
    ],
    "avoidSkinTypes": [
-    "sensitive"
+    "dry"
    ],
    "concerns": {
     "acne": 3,
     "pores": 3,
-    "redness": 2
+    "pigmentation": 1,
+    "dullness": 1,
+    "dryness": 1,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -357,7 +392,7 @@
     "Hyaluronic Acid"
    ],
    "note": {
-    "en": "May cause dryness or stinging. Avoid the eye area. Always use sunscreen."
+    "en": "Avoid the eye area."
    },
    "shelf": "",
    "benefit": {
@@ -375,6 +410,7 @@
    "name": "Face Republic Glow Gold Mineral Cleanser",
    "brand": "Face Republic",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 5990,
    "priceFrom": false,
    "size": "100ml",
@@ -384,10 +420,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 1,
     "pores": 2,
     "pigmentation": 2,
-    "dullness": 2
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 2
    },
    "keyIngredients": [
     "Vitamin C",
@@ -411,6 +448,7 @@
    "name": "Face Republic Hydro Derma Gentle Cleanser",
    "brand": "Face Republic",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 5990,
    "priceFrom": false,
    "size": "100ml",
@@ -420,8 +458,9 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "dullness": 1,
-    "aging": 2
+    "pores": 1,
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Hyaluronic Acid",
@@ -444,20 +483,25 @@
    "name": "MIGUHARA A.C Pore Cleansing Foam",
    "brand": "MIGUHARA",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 5990,
    "priceFrom": false,
    "size": "120ml",
    "inStock": true,
    "skinTypes": [
     "combination",
-    "oily"
+    "oily",
+    "sensitive"
    ],
    "avoidSkinTypes": [
-    "sensitive"
+    "dry"
    ],
    "concerns": {
     "acne": 3,
-    "pores": 3
+    "pores": 3,
+    "dullness": 1,
+    "dryness": 1,
+    "redness": 2
    },
    "keyIngredients": [
     "AHA & BHA",
@@ -465,7 +509,7 @@
     "Vitamin E"
    ],
    "note": {
-    "en": "May cause dryness or stinging. Avoid the eye area. Always use sunscreen."
+    "en": "Avoid the eye area."
    },
    "shelf": "",
    "benefit": {
@@ -483,6 +527,7 @@
    "name": "MIGUHARA Daily Apple Bubble Foam Origin",
    "brand": "MIGUHARA",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "200ml",
@@ -494,9 +539,10 @@
    "concerns": {
     "acne": 1,
     "pores": 2,
-    "pigmentation": 3,
+    "pigmentation": 1,
     "dullness": 2,
-    "aging": 1
+    "dryness": 3,
+    "redness": 2
    },
    "keyIngredients": [
     "Hyaluronic Acid",
@@ -521,6 +567,7 @@
    "name": "MIGUHARA E.H.P Cleansing Oil Origin",
    "brand": "MIGUHARA",
    "step": "cleanser",
+   "cleanseType": "oil",
    "price": 6990,
    "priceFrom": false,
    "size": "150ml",
@@ -530,7 +577,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pores": 3
+    "acne": 1,
+    "pores": 3,
+    "dullness": 1,
+    "dryness": 2,
+    "redness": 2
    },
    "keyIngredients": [
     "Niacinamide",
@@ -554,6 +605,7 @@
    "name": "Unleashia ABC Sorbet Facial Cleanser",
    "brand": "Unleashia",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "120ml",
@@ -563,9 +615,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 3,
+    "acne": 1,
     "pores": 3,
-    "pigmentation": 3
+    "pigmentation": 1,
+    "dullness": 2,
+    "dryness": 2,
+    "redness": 1
    },
    "keyIngredients": [
     "AHA & BHA",
@@ -590,6 +645,7 @@
    "name": "Unleashia Reduire Refreshing Time Cleansing Water",
    "brand": "Unleashia",
    "step": "cleanser",
+   "cleanseType": "water",
    "price": 9790,
    "priceFrom": false,
    "size": "400ml",
@@ -599,8 +655,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 1,
-    "dullness": 1
+    "acne": 1,
+    "pores": 2,
+    "dullness": 1,
+    "dryness": 2,
+    "redness": 3
    },
    "keyIngredients": [
     "Panthenol",
@@ -623,6 +682,7 @@
    "name": "Centellian24 Madeca Daily Repair Toner",
    "brand": "Centellian24",
    "step": "toner",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "150ml",
@@ -632,12 +692,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
-    "pores": 3,
-    "pigmentation": 3,
-    "dullness": 2,
-    "aging": 2,
-    "redness": 2
+    "acne": 1,
+    "pores": 1,
+    "dullness": 1,
+    "aging": 1,
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -661,16 +721,21 @@
    "name": "Centellian24 Madeca Double Tightening Ampoule Pad",
    "brand": "Centellian24",
    "step": "toner",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
-   "size": "",
+   "size": "60 Pads",
    "inStock": true,
    "skinTypes": [
     "all"
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "acne": 1,
     "pores": 3,
+    "dullness": 1,
+    "aging": 3,
+    "dryness": 2,
     "redness": 2
    },
    "keyIngredients": [
@@ -696,21 +761,25 @@
    "name": "Centellian24 Madeca Homme Soothing Toner",
    "brand": "Centellian24",
    "step": "toner",
+   "cleanseType": "water",
    "price": 7490,
    "priceFrom": false,
    "size": "150ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily",
+    "sensitive"
    ],
    "avoidSkinTypes": [],
    "concerns": {
     "acne": 2,
-    "pores": 3,
-    "pigmentation": 3,
-    "dullness": 2,
-    "aging": 3,
-    "redness": 2
+    "pores": 2,
+    "pigmentation": 1,
+    "dullness": 1,
+    "aging": 1,
+    "dryness": 2,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -734,6 +803,7 @@
    "name": "Centellian24 Madeca Time Reverse Boosting Toner",
    "brand": "Centellian24",
    "step": "toner",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "250ml",
@@ -743,9 +813,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pores": 1,
     "pigmentation": 2,
-    "dullness": 1,
+    "dullness": 2,
     "aging": 3,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -772,6 +844,7 @@
    "name": "Centellian24 Madeca Toning Essence Treatment | Brightening & Hydrating Toner",
    "brand": "Centellian24",
    "step": "toner",
+   "cleanseType": "water",
    "price": 2290,
    "priceFrom": false,
    "size": "30ml",
@@ -781,10 +854,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
-    "pigmentation": 3,
-    "dullness": 2,
+    "pores": 1,
+    "pigmentation": 2,
+    "dullness": 3,
     "aging": 2,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -810,19 +884,26 @@
    "name": "Face Republic AHA BHA Toner",
    "brand": "Face Republic",
    "step": "toner",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "160ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily"
    ],
    "avoidSkinTypes": [
+    "dry",
     "sensitive"
    ],
    "concerns": {
     "acne": 3,
-    "pores": 3
+    "pores": 3,
+    "pigmentation": 2,
+    "dullness": 2,
+    "dryness": 1,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide",
@@ -830,7 +911,7 @@
     "Hyaluronic Acid"
    ],
    "note": {
-    "en": "May cause dryness or stinging. Avoid the eye area. Always use sunscreen."
+    "en": "May cause mild tingling. Avoid the eye area. Always use sunscreen in the daytime."
    },
    "shelf": "",
    "benefit": {
@@ -848,6 +929,7 @@
    "name": "Face Republic Blooming Essence Rose Mist",
    "brand": "Face Republic",
    "step": "toner",
+   "cleanseType": "water",
    "price": 7790,
    "priceFrom": false,
    "size": "100ml",
@@ -857,8 +939,10 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "dullness": 1,
-    "aging": 1,
+    "pigmentation": 1,
+    "dullness": 2,
+    "aging": 2,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -884,6 +968,7 @@
    "name": "Face Republic Hydro Balance Solution Toner",
    "brand": "Face Republic",
    "step": "toner",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "160ml",
@@ -893,8 +978,10 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pores": 1,
     "dullness": 1,
-    "aging": 1
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Hyaluronic Acid",
@@ -917,6 +1004,7 @@
    "name": "Face Republic Vita Glow Niacin Toner",
    "brand": "Face Republic",
    "step": "toner",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "160ml",
@@ -926,9 +1014,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 2,
-    "dullness": 1,
-    "aging": 1
+    "pores": 2,
+    "pigmentation": 3,
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 2,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide",
@@ -950,18 +1041,23 @@
    "id": "miguhara-rose-collagen-blooming-mist-serum",
    "name": "MIGUHARA Rose Collagen Blooming Mist Serum",
    "brand": "MIGUHARA",
-   "step": "toner",
+   "step": "serum",
+   "cleanseType": "water",
    "price": 6990,
    "priceFrom": false,
    "size": "100ml",
-   "inStock": true,
+   "inStock": false,
    "skinTypes": [
     "all"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "dullness": 2,
-    "aging": 3
+    "pores": 1,
+    "pigmentation": 1,
+    "dullness": 3,
+    "aging": 3,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Collagen",
@@ -986,6 +1082,7 @@
    "name": "Centellian24 360º Shot PDRN Active Serum",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
    "size": "50ml",
@@ -995,8 +1092,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
+    "pores": 2,
+    "pigmentation": 2,
+    "dullness": 2,
     "aging": 3,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -1022,6 +1122,7 @@
    "name": "Centellian24 Boosting Shot Gel",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": true,
    "size": "250ml",
@@ -1031,8 +1132,13 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "aging": 3,
-    "redness": 2
+    "acne": 1,
+    "pores": 1,
+    "pigmentation": 1,
+    "dullness": 2,
+    "aging": 1,
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -1060,6 +1166,7 @@
    "name": "Centellian24 Collagen Tightening Boosting Ampoule",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "30ml",
@@ -1069,8 +1176,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pores": 3,
+    "dullness": 1,
     "aging": 3,
-    "redness": 2
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Collagen",
@@ -1099,6 +1209,7 @@
    "name": "Centellian24 Expert Madeca Mela Capture Ampoule Max",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": true,
    "size": "30ml",
@@ -1108,10 +1219,10 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pores": 2,
     "pigmentation": 3,
-    "dullness": 1,
-    "aging": 1,
+    "dullness": 3,
+    "aging": 2,
+    "dryness": 2,
     "redness": 2
    },
    "keyIngredients": [
@@ -1136,6 +1247,7 @@
    "name": "Centellian24 Glutathione Toning Boosting Ampoule",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "30ml",
@@ -1147,7 +1259,9 @@
    "concerns": {
     "pigmentation": 3,
     "dullness": 3,
-    "redness": 2
+    "aging": 2,
+    "dryness": 2,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide",
@@ -1172,18 +1286,19 @@
    "name": "Centellian24 Hyaluronic Tox Boosting Ampoule",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "30ml",
    "inStock": true,
    "skinTypes": [
-    "combination",
-    "dry",
-    "sensitive"
+    "all"
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "dullness": 1,
     "aging": 2,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -1209,19 +1324,23 @@
    "name": "Centellian24 Madeca Acnience Spot Ampoule",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 4290,
    "priceFrom": false,
    "size": "15ml",
    "inStock": true,
    "skinTypes": [
     "combination",
-    "oily"
+    "oily",
+    "sensitive"
    ],
    "avoidSkinTypes": [],
    "concerns": {
     "acne": 3,
-    "pores": 3,
-    "redness": 2
+    "pores": 2,
+    "pigmentation": 1,
+    "dryness": 1,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -1247,18 +1366,23 @@
    "name": "Centellian24 Madeca Azelaic Acid 10+ Calming Serum",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 6990,
    "priceFrom": false,
    "size": "30ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily",
+    "sensitive"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 1,
-    "pores": 2,
+    "acne": 3,
+    "pores": 3,
     "pigmentation": 2,
+    "dullness": 1,
+    "dryness": 1,
     "redness": 3
    },
    "keyIngredients": [
@@ -1284,6 +1408,7 @@
    "name": "Centellian24 Madeca Daily Repair Ampoule | Soothing & Barrier Repair Serum",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "50ml",
@@ -1293,10 +1418,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
-    "dullness": 2,
-    "aging": 3,
-    "redness": 2
+    "acne": 1,
+    "pores": 1,
+    "dullness": 1,
+    "aging": 1,
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -1322,10 +1449,11 @@
    "name": "Centellian24 Madeca Mela Capture Stick",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 4990,
    "priceFrom": false,
    "size": "10g",
-   "inStock": true,
+   "inStock": false,
    "skinTypes": [
     "all"
    ],
@@ -1333,7 +1461,9 @@
    "concerns": {
     "pigmentation": 3,
     "dullness": 2,
-    "redness": 2
+    "aging": 1,
+    "dryness": 2,
+    "redness": 1
    },
    "keyIngredients": [
     "Centella",
@@ -1357,6 +1487,7 @@
    "name": "Centellian24 Madeca TECA Retinol-Zome 0.2+ Firming Serum",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 6990,
    "priceFrom": false,
    "size": "30ml",
@@ -1368,10 +1499,13 @@
     "sensitive"
    ],
    "concerns": {
-    "pores": 2,
+    "acne": 2,
+    "pores": 3,
+    "pigmentation": 2,
     "dullness": 1,
-    "aging": 2,
-    "redness": 2
+    "aging": 3,
+    "dryness": 1,
+    "redness": 1
    },
    "keyIngredients": [
     "Centella",
@@ -1399,6 +1533,7 @@
    "name": "Centellian24 Madeca Vitamin 15+ Glowing Serum",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 6990,
    "priceFrom": false,
    "size": "30ml",
@@ -1406,13 +1541,15 @@
    "skinTypes": [
     "all"
    ],
-   "avoidSkinTypes": [],
+   "avoidSkinTypes": [
+    "sensitive"
+   ],
    "concerns": {
-    "acne": 2,
-    "pores": 3,
+    "pores": 1,
     "pigmentation": 3,
     "dullness": 3,
-    "aging": 2
+    "aging": 2,
+    "dryness": 2
    },
    "keyIngredients": [
     "Vitamin C",
@@ -1424,7 +1561,7 @@
     "Peptides & Ceramides"
    ],
    "note": {
-    "en": "May tingle on first use. Use sunscreen in the daytime."
+    "en": "May tingle on first use. Always use sunscreen in the daytime."
    },
    "shelf": "",
    "benefit": {
@@ -1442,6 +1579,7 @@
    "name": "Centellian24 PDRN Firming Boosting Ampoule",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "30ml",
@@ -1451,9 +1589,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
+    "pores": 2,
+    "pigmentation": 1,
     "dullness": 2,
     "aging": 3,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -1480,6 +1620,7 @@
    "name": "Centellian24 Vita C Vitalizing Boosting Ampoule",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 7290,
    "priceFrom": false,
    "size": "20ml",
@@ -1487,11 +1628,15 @@
    "skinTypes": [
     "all"
    ],
-   "avoidSkinTypes": [],
+   "avoidSkinTypes": [
+    "sensitive"
+   ],
    "concerns": {
+    "pores": 1,
     "pigmentation": 3,
     "dullness": 3,
-    "aging": 2
+    "aging": 2,
+    "dryness": 2
    },
    "keyIngredients": [
     "Vitamin C",
@@ -1517,9 +1662,10 @@
    "name": "Madeca 21 Relief Spot Care Patch | Pimple Patch",
    "brand": "Centellian24",
    "step": "serum",
+   "cleanseType": "water",
    "price": 3290,
    "priceFrom": false,
-   "size": "",
+   "size": "1 Pack (68 Patches)",
    "inStock": true,
    "skinTypes": [
     "all"
@@ -1527,7 +1673,7 @@
    "avoidSkinTypes": [],
    "concerns": {
     "acne": 3,
-    "pores": 2,
+    "pores": 1,
     "redness": 3
    },
    "keyIngredients": [
@@ -1553,6 +1699,7 @@
    "name": "Face Republic Blooming Forever Rosé Serum",
    "brand": "Face Republic",
    "step": "serum",
+   "cleanseType": "water",
    "price": 6990,
    "priceFrom": false,
    "size": "45ml",
@@ -1562,8 +1709,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "dullness": 1,
-    "aging": 2
+    "pores": 1,
+    "pigmentation": 1,
+    "dullness": 2,
+    "aging": 3,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Collagen",
@@ -1587,17 +1738,21 @@
    "name": "Face Republic Calming Tea Tree Madecassoside Serum",
    "brand": "Face Republic",
    "step": "serum",
+   "cleanseType": "water",
    "price": 6990,
    "priceFrom": false,
    "size": "45ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily",
+    "sensitive"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
+    "acne": 3,
     "pores": 2,
+    "dryness": 2,
     "redness": 3
    },
    "keyIngredients": [
@@ -1622,6 +1777,7 @@
    "name": "Face Republic Hydro Boost Solution Serum",
    "brand": "Face Republic",
    "step": "serum",
+   "cleanseType": "water",
    "price": 6990,
    "priceFrom": false,
    "size": "45ml",
@@ -1632,7 +1788,9 @@
    "avoidSkinTypes": [],
    "concerns": {
     "dullness": 1,
-    "aging": 1
+    "aging": 1,
+    "dryness": 3,
+    "redness": 2
    },
    "keyIngredients": [
     "Hyaluronic Acid"
@@ -1654,6 +1812,7 @@
    "name": "Face Republic Vita Capsule Luminous Serum",
    "brand": "Face Republic",
    "step": "serum",
+   "cleanseType": "water",
    "price": 7790,
    "priceFrom": false,
    "size": "45ml",
@@ -1663,8 +1822,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 2,
-    "aging": 1
+    "pores": 1,
+    "pigmentation": 3,
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 2,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide"
@@ -1686,6 +1849,7 @@
    "name": "MIGUHARA Anti Wrinkle Effect Ampoule Origin",
    "brand": "MIGUHARA",
    "step": "serum",
+   "cleanseType": "water",
    "price": 9990,
    "priceFrom": false,
    "size": "35ml",
@@ -1695,7 +1859,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "aging": 3
+    "pores": 1,
+    "dullness": 2,
+    "aging": 3,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide",
@@ -1719,7 +1887,8 @@
    "id": "miguhara-anti-wrinkle-first-essence-origin",
    "name": "MIGUHARA Anti-Wrinkle First Essence Origin",
    "brand": "MIGUHARA",
-   "step": "serum",
+   "step": "toner",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
    "size": "120ml",
@@ -1729,8 +1898,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
-    "aging": 2,
+    "pores": 1,
+    "pigmentation": 1,
+    "dullness": 2,
+    "aging": 3,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -1756,6 +1928,7 @@
    "name": "MIGUHARA Ultra Whitening First Essence Origin",
    "brand": "MIGUHARA",
    "step": "toner",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
    "size": "120ml",
@@ -1763,14 +1936,14 @@
    "skinTypes": [
     "all"
    ],
-   "avoidSkinTypes": [
-    "sensitive"
-   ],
+   "avoidSkinTypes": [],
    "concerns": {
+    "pores": 1,
     "pigmentation": 3,
-    "dullness": 2,
-    "aging": 2,
-    "redness": 2
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 2,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide",
@@ -1779,9 +1952,7 @@
     "Centella",
     "Alpha Arbutin"
    ],
-   "note": {
-    "en": "May cause dryness or stinging. Avoid the eye area. Always use sunscreen."
-   },
+   "note": {},
    "shelf": "",
    "benefit": {
     "en": "Brightening first essence that evens skin tone and boosts radiance."
@@ -1798,6 +1969,7 @@
    "name": "MIGUHARA Ultra Whitening Perfect Ampoule",
    "brand": "MIGUHARA",
    "step": "serum",
+   "cleanseType": "water",
    "price": 3990,
    "priceFrom": true,
    "size": "50ml",
@@ -1807,9 +1979,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pores": 1,
     "pigmentation": 3,
-    "dullness": 2,
-    "aging": 3
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 2,
+    "redness": 2
    },
    "keyIngredients": [
     "Niacinamide",
@@ -1833,6 +2008,7 @@
    "name": "MIGUHARA Ultra Whitening Perfection Skin Origin",
    "brand": "MIGUHARA",
    "step": "toner",
+   "cleanseType": "water",
    "price": 12990,
    "priceFrom": false,
    "size": "400ml",
@@ -1842,9 +2018,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pores": 1,
     "pigmentation": 3,
-    "dullness": 2,
-    "aging": 2
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide",
@@ -1868,6 +2047,7 @@
    "name": "Centellian24 360º Shot PDRN Lifting Eye Cream",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
    "size": "30ml",
@@ -1877,11 +2057,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
-    "dullness": 3,
+    "pigmentation": 2,
+    "dullness": 2,
     "aging": 3,
-    "dryness": 1,
-    "redness": 2
+    "darkcircles": 3,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "PDRN",
@@ -1912,6 +2093,7 @@
    "name": "Centellian24 Expert Madeca Cream",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
    "size": "50ml",
@@ -1921,11 +2103,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
+    "pores": 1,
+    "pigmentation": 2,
     "dullness": 2,
     "aging": 3,
-    "dryness": 1,
-    "redness": 2
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -1950,6 +2133,7 @@
    "name": "Centellian24 Expert Madeca Cream Active Renew PDRN",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
    "size": "50ml",
@@ -1959,10 +2143,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
-    "dullness": 3,
+    "pores": 1,
+    "pigmentation": 2,
+    "dullness": 2,
     "aging": 3,
-    "dryness": 1,
+    "dryness": 3,
     "redness": 3
    },
    "keyIngredients": [
@@ -1989,51 +2174,11 @@
    "imageUrl": "https://cdn.shopify.com/s/files/1/0633/5728/8619/files/1_26e8c26d-567c-4d37-9616-967eb2beda7f.png?v=1771827546"
   },
   {
-   "id": "centellian24-hello-summer-edition",
-   "name": "Centellian24 Hello Summer Edition",
-   "brand": "Centellian24",
-   "step": "moisturiser",
-   "price": 16890,
-   "priceFrom": false,
-   "size": "",
-   "inStock": true,
-   "skinTypes": [
-    "all"
-   ],
-   "avoidSkinTypes": [],
-   "concerns": {
-    "pores": 2,
-    "pigmentation": 2,
-    "dullness": 1,
-    "aging": 3,
-    "dryness": 1,
-    "redness": 2
-   },
-   "keyIngredients": [
-    "Centella",
-    "Hyaluronic Acid",
-    "Niacinamide",
-    "Retinol",
-    "Peptides & Ceramides",
-    "Vitamin E"
-   ],
-   "note": {},
-   "shelf": "",
-   "benefit": {
-    "en": "Cooling lightweight gel-cream with madecassoside and Centella asiatica for skin"
-   },
-   "howTo": {
-    "en": "1. Cleanse face. 2. Apply toner. 3. Take pea-size amount, smooth over face. 4. Pat until absorbed. 5. Use morning and night; follow with sunscreen by day."
-   },
-   "ingredients": "Water, Dipropylene Glycol, 2,3-Butanediol, Hydrogenated Poly(C6-14 Olefin), Hydrogenated Polydecene, Caprylic/Capric Triglyceride, Glycerin, Niacinamide, Pentaerythrityl Tetraethylhexanoate, Isodecyl Neopentanoate, Glyceryl Stearate, Cyclohexasiloxane, Polyglyceryl-6 Distearate, Cetearyl Alcohol, Cetyl Alcohol, Stearyl Alcohol, Vinyl Dimethicone, Dicaprylyl Ether, Candelilla/Jojoba/Rice Bran Polyglyceryl-3 Esters, 1,2-Hexanediol, Sodium Polyacryloyldimethyl Taurate, Panthenol, Polyglyceryl-10 Laurate, Sodium Stearoyl Glutamate, Hydroxyacetophenone, Madecassic Acid, Asiaticoside, Asiatic Acid, Allantoin, Ethylhexylglycerin, Citrus Aurantium Dulcis (Orange) Oil, Butylene Glycol, Xanthan Gum, Disodium EDTA, Adenosine, Citrus Nobilis (Mandarin Orange) Peel Oil, Hydrogenated Lecithin, Lavandula Angustifolia (Lavender) Oil, Cyclodextrin, Candida Bombicola/Glucose/Methyl Rapeseedate Ferment, Centella Asiatica Extract, Ficus Carica (Fig) Fruit Extract, Jojoba Esters, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Sodium Laurate, Olea Europaea (Olive) Fruit Oil, Litsea Cubeba Fruit Oil, Ethoxydiglycol, Xylitylglucoside, Malt Extract, Rosmarinus Officinalis (Rosemary) Leaf Oil, Helianthus Annuus (Sunflower) Seed Wax, Anhydroxylitol, Lauric Acid, Ceramide NP, Xylitol, Centella Asiatica Leaf Extract, Caffeine, Arginine, Citrus Grandis (Grapefruit) Peel Oil, Copaifera Officinalis (Balsam Copaiba) Resin, Juniperus Virginiana Oil, Cedrus Atlantica Bark Oil, Octyldodecanol, Macadamia Ternifolia Seed Oil, Tocopherol, Pelargonium Graveolens Flower Oil, Glycolipids, Polyglycerin-3, C12-13 Alketh-9, Sodium Hyaluronate, Cyanocobalamin, Madecassoside, Sucrose Distearate, Hydrolyzed Hyaluronic Acid, Glycine Soja (Soybean) Oil, Jasminum Officinale (Jasmine) Oil, Palmitic Acid, Maltodextrin, Lepidium Meyenii Root Extract, Propanediol, Ascorbyl Asiaticate, Stearic Acid, Myrtus Communis Oil, Artemisia Absinthium Extract, Rose Flower Oil, Centella Asiatica Oil, Vanilla Planifolia Fruit Extract, Retinol, Centella Asiatica Polypeptide, Ferula Galbaniflua (Galbanum) Resin Oil, Phytosterols, Resveratrol, Cimicifuga Racemosa Root Extract, Silybum Marianum Extract, Taurine, Glycogen, Hydrolyzed Centella Asiatica Extract, Phytosphingosine, Centella Amino Acid, Centella Asiatica Protein Extract, Salix Alba (Willow) Bark Extract, Origanum Vulgare Leaf Extract, Chamaecyparis Obtusa Leaf Extract, Laminaria Japonica Extract, Aloe Barbadensis Leaf Extract, Dioscorea Japonica Root Extract, Ulmus Davidiana Root Extract, Viola Mandshurica Flower Extract, Myristic Acid, Arachidic Acid, Cinnamomum Cassia Bark Extract, Portulaca Oleracea Extract, Scutellaria Baicalensis Root Extract, Lactobacillus/Soybean Ferment Extract, Sodium DNA, Beeswax, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Polyglyceryl-3 Beeswax, Methylpropanediol, Glucose, Sorbitan Isostearate, PVM/MA Copolymer, Sodium Polyacrylate, Collagen Amino Acids, Hydrolyzed Elastin, Ectoin, Potassium Sorbate, Phenoxyethanol, Aspartic Acid, Glycine, Glutamic Acid, Limonene, Linalool, Citral",
-   "image": "assets/images/products/centellian24-hello-summer-edition.webp",
-   "imageUrl": "https://cdn.shopify.com/s/files/1/0633/5728/8619/files/Centellian24HelloSummerEdition1.jpg?v=1786883685"
-  },
-  {
    "id": "centellian24-lifting-peptide-eye-cream",
    "name": "Centellian24 Lifting Peptide Eye Cream",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 4990,
    "priceFrom": false,
    "size": "15ml",
@@ -2043,11 +2188,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
+    "pigmentation": 1,
+    "dullness": 1,
     "aging": 3,
-    "darkcircles": 2,
-    "dryness": 1,
-    "redness": 2
+    "darkcircles": 3,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Centella",
@@ -2072,6 +2218,7 @@
    "name": "Centellian24 Madeca Acnience Cream | Soothing & Blemish Care Moisturizer",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 5290,
    "priceFrom": false,
    "size": "50ml",
@@ -2085,10 +2232,10 @@
    "concerns": {
     "acne": 3,
     "pores": 3,
-    "pigmentation": 3,
-    "dullness": 2,
-    "dryness": 1,
-    "redness": 2
+    "pigmentation": 2,
+    "dullness": 1,
+    "dryness": 2,
+    "redness": 3
    },
    "keyIngredients": [
     "AHA & BHA",
@@ -2115,6 +2262,7 @@
    "name": "Centellian24 Madeca Cream Time Reverse Zero | Lightweight Firming & Anti-Aging Moisturizer",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 3990,
    "priceFrom": true,
    "size": "80ml",
@@ -2124,11 +2272,13 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
-    "pigmentation": 3,
+    "acne": 1,
+    "pores": 1,
+    "pigmentation": 2,
+    "dullness": 2,
     "aging": 3,
-    "dryness": 1,
-    "redness": 2
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -2155,6 +2305,7 @@
    "name": "Centellian24 Madeca Cream Time Reverse | Anti-Aging Moisturizer",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 3990,
    "priceFrom": true,
    "size": "50ml",
@@ -2164,13 +2315,13 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
-    "pigmentation": 3,
+    "acne": 1,
+    "pores": 1,
+    "pigmentation": 2,
     "dullness": 2,
     "aging": 3,
-    "darkcircles": 2,
-    "dryness": 1,
-    "redness": 2
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -2196,6 +2347,7 @@
    "name": "Centellian24 Madeca Daily Repair Essence Lotion",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 6990,
    "priceFrom": false,
    "size": "100ml",
@@ -2205,11 +2357,13 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
-    "pores": 3,
-    "aging": 2,
-    "dryness": 1,
-    "redness": 2
+    "acne": 1,
+    "pores": 1,
+    "pigmentation": 1,
+    "dullness": 1,
+    "aging": 1,
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -2233,6 +2387,7 @@
    "name": "Centellian24 Madeca Homme ALL IN ONE",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 7290,
    "priceFrom": false,
    "size": "125ml",
@@ -2242,13 +2397,13 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pores": 3,
-    "pigmentation": 3,
+    "acne": 1,
+    "pores": 2,
+    "pigmentation": 2,
     "dullness": 2,
-    "aging": 2,
-    "darkcircles": 2,
-    "dryness": 1,
-    "redness": 2
+    "aging": 3,
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -2272,6 +2427,7 @@
    "name": "Centellian24 Madeca Mela Capture Ampoule Capsule Cream",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
    "size": "55ml",
@@ -2282,9 +2438,9 @@
    "avoidSkinTypes": [],
    "concerns": {
     "pigmentation": 3,
-    "dullness": 2,
-    "darkcircles": 2,
-    "dryness": 1,
+    "dullness": 3,
+    "aging": 2,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -2313,18 +2469,20 @@
    "name": "Centellian24 Madeca Wrinkle Capture Stick",
    "brand": "Centellian24",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 4990,
    "priceFrom": false,
    "size": "10g",
-   "inStock": true,
+   "inStock": false,
    "skinTypes": [
     "all"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "dullness": 2,
+    "dullness": 1,
     "aging": 3,
-    "dryness": 1,
+    "darkcircles": 2,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -2349,6 +2507,7 @@
    "name": "Face Republic Blooming Collagen Eye Booster",
    "brand": "Face Republic",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 5990,
    "priceFrom": false,
    "size": "15ml",
@@ -2358,10 +2517,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "dullness": 1,
-    "aging": 2,
-    "darkcircles": 1,
-    "dryness": 1
+    "pigmentation": 1,
+    "dullness": 2,
+    "aging": 3,
+    "darkcircles": 3,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide",
@@ -2385,6 +2546,7 @@
    "name": "Face Republic Blooming Time Bakuchiol Cream",
    "brand": "Face Republic",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "50ml",
@@ -2394,9 +2556,13 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "dullness": 1,
-    "aging": 1,
-    "dryness": 1
+    "acne": 1,
+    "pores": 1,
+    "pigmentation": 1,
+    "dullness": 2,
+    "aging": 3,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Bakuchiol",
@@ -2421,19 +2587,25 @@
    "name": "Face Republic Calming Care AHA/BHA Moisturizer",
    "brand": "Face Republic",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "50ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily"
    ],
-   "avoidSkinTypes": [],
+   "avoidSkinTypes": [
+    "dry",
+    "sensitive"
+   ],
    "concerns": {
-    "acne": 2,
+    "acne": 3,
     "pores": 3,
-    "dullness": 1,
-    "dryness": 1,
+    "pigmentation": 1,
+    "dullness": 2,
+    "dryness": 2,
     "redness": 2
    },
    "keyIngredients": [
@@ -2443,7 +2615,9 @@
     "Centella",
     "AHA & BHA"
    ],
-   "note": {},
+   "note": {
+    "en": "Always use sunscreen in the daytime."
+   },
    "shelf": "",
    "benefit": {
     "en": "Lightweight calming moisturizer with AHA and BHA for gentle renewal."
@@ -2460,18 +2634,22 @@
    "name": "Face Republic Cica Gel Moisturizer",
    "brand": "Face Republic",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "50ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily",
+    "sensitive"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 1,
-    "dryness": 1,
-    "redness": 2
+    "acne": 2,
+    "pores": 1,
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -2495,18 +2673,24 @@
    "name": "Face Republic Hydro Barrier Ceramide Cream",
    "brand": "Face Republic",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "50ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "dry",
+    "normal",
+    "sensitive"
    ],
-   "avoidSkinTypes": [],
+   "avoidSkinTypes": [
+    "oily"
+   ],
    "concerns": {
     "dullness": 1,
-    "aging": 1,
-    "dryness": 1
+    "aging": 2,
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Hyaluronic Acid",
@@ -2529,6 +2713,7 @@
    "name": "Face Republic Vita Radiance Niacin 10 Cream",
    "brand": "Face Republic",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "50ml",
@@ -2538,11 +2723,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "acne": 1,
     "pores": 2,
     "pigmentation": 3,
-    "dullness": 2,
+    "dullness": 3,
     "aging": 1,
-    "dryness": 1
+    "dryness": 2
    },
    "keyIngredients": [
     "Panthenol",
@@ -2568,6 +2754,7 @@
    "name": "MIGUHARA Anti Wrinkle Effect Cream Origin",
    "brand": "MIGUHARA",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
    "size": "50ml",
@@ -2577,8 +2764,10 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "dullness": 2,
     "aging": 3,
-    "dryness": 1
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Hyaluronic Acid",
@@ -2603,6 +2792,7 @@
    "name": "MIGUHARA Anti Wrinkle Effect Eye Cream Origin",
    "brand": "MIGUHARA",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 6990,
    "priceFrom": false,
    "size": "30ml",
@@ -2612,9 +2802,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pigmentation": 1,
+    "dullness": 1,
     "aging": 3,
-    "darkcircles": 2,
-    "dryness": 1
+    "darkcircles": 3,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Collagen",
@@ -2639,19 +2832,20 @@
    "name": "MIGUHARA Rose Collagen Glow Multi Balm",
    "brand": "MIGUHARA",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "10g",
-   "inStock": true,
+   "inStock": false,
    "skinTypes": [
     "all"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
-    "dullness": 2,
-    "aging": 3,
-    "dryness": 1
+    "dullness": 3,
+    "aging": 2,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Collagen",
@@ -2675,18 +2869,22 @@
    "name": "MIGUHARA Rose Collagen Intensive Eye Gel Serum",
    "brand": "MIGUHARA",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 9990,
    "priceFrom": false,
    "size": "30g",
-   "inStock": true,
+   "inStock": false,
    "skinTypes": [
     "all"
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pigmentation": 1,
+    "dullness": 2,
     "aging": 3,
-    "darkcircles": 2,
-    "dryness": 1
+    "darkcircles": 3,
+    "dryness": 3,
+    "redness": 2
    },
    "keyIngredients": [
     "Collagen",
@@ -2711,6 +2909,7 @@
    "name": "MIGUHARA Ultra Whitening Cream Origin",
    "brand": "MIGUHARA",
    "step": "moisturiser",
+   "cleanseType": "water",
    "price": 8990,
    "priceFrom": false,
    "size": "50ml",
@@ -2720,10 +2919,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pores": 1,
     "pigmentation": 3,
-    "dullness": 2,
-    "darkcircles": 2,
-    "dryness": 1
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide"
@@ -2741,51 +2942,27 @@
    "imageUrl": "https://cdn.shopify.com/s/files/1/0633/5728/8619/files/1_09c0a7a5-a18f-41e5-92c4-e6386e15434b.png?v=1765528400"
   },
   {
-   "id": "esfolio-pure-skin-moisture-milk-hand-cream",
-   "name": "esfolio Pure Skin Moisture Milk Hand Cream",
-   "brand": "esfolio",
-   "step": "moisturiser",
-   "price": 2690,
-   "priceFrom": false,
-   "size": "100ml",
-   "inStock": true,
-   "skinTypes": [
-    "all"
-   ],
-   "avoidSkinTypes": [],
-   "concerns": {
-    "aging": 1,
-    "dryness": 1
-   },
-   "keyIngredients": [],
-   "note": {},
-   "shelf": "",
-   "benefit": {
-    "en": "A nourishing hand cream with milk protein and quince extract that intensively moisturizes dry hands while creating a protective, non-greasy barrier."
-   },
-   "howTo": {
-    "en": "After washing your hands, apply an appropriate amount on hands."
-   },
-   "ingredients": "Water, Glycerin, Cetearyl Alcohol, Mineral Oil, Milk Protein Extract, Hippophae Rhamnoides (Sea Buckthorn) Extract, Chaenomeles Sinensis (Chinese Quince) Fruit Extract, Polysorbate 60, Palmitic Acid, Sorbitan Stearate, Stearic Acid, Glyceryl Stearate, PEG-100 Stearate, Carbomer, Dimethicone, Triethanolamine, Polyacrylate-13, Polyisobutene, Polysorbate 20, Sorbitan Isostearate, Butylene Glycol, Disodium EDTA, Phenoxyethanol, Methylparaben, Propylparaben, Fragrance",
-   "image": "assets/images/products/esfolio-pure-skin-moisture-milk-hand-cream.webp",
-   "imageUrl": "https://cdn.shopify.com/s/files/1/0633/5728/8619/files/esfolioPureSkinMoistureMilkHandCream100ml_Same_Day_Free_Delivery_Sri_Lanka_RunRabbit_1_611fd70a-8f6f-4fc6-9dcf-53455bf5c5b1.jpg?v=1741951352"
-  },
-  {
    "id": "centellian24-madeca-derma-shield-vital-airy-sun-stick",
    "name": "Centellian24 Madeca Derma Shield Vital Airy Sun Stick",
    "brand": "Centellian24",
    "step": "sunscreen",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "22g",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily",
+    "sensitive"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
-    "pores": 2
+    "acne": 1,
+    "pores": 2,
+    "aging": 1,
+    "dryness": 1,
+    "redness": 2
    },
    "keyIngredients": [
     "Salicylic Acid",
@@ -2810,6 +2987,7 @@
    "name": "Centellian24 Madeca Derma Shield Vital Capsule Sun Essence",
    "brand": "Centellian24",
    "step": "sunscreen",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "40ml",
@@ -2819,9 +2997,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
-    "pores": 2,
-    "pigmentation": 1
+    "pigmentation": 1,
+    "dullness": 2,
+    "aging": 2,
+    "dryness": 3,
+    "redness": 2
    },
    "keyIngredients": [
     "Salicylic Acid",
@@ -2848,17 +3028,22 @@
    "name": "Centellian24 Madeca Derma Vital Dewy Sunscreen",
    "brand": "Centellian24",
    "step": "sunscreen",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "50ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "dry",
+    "normal",
+    "sensitive"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
+    "pigmentation": 2,
+    "dullness": 3,
     "aging": 2,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -2887,6 +3072,7 @@
    "name": "Face Republic Full Bloom Sun Tint",
    "brand": "Face Republic",
    "step": "sunscreen",
+   "cleanseType": "water",
    "price": 6790,
    "priceFrom": false,
    "size": "50ml",
@@ -2896,9 +3082,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pores": 1,
     "pigmentation": 2,
-    "dullness": 1,
-    "aging": 1
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 2,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide",
@@ -2923,27 +3112,30 @@
    "name": "Face Republic Glow Screen Sun Gel",
    "brand": "Face Republic",
    "step": "sunscreen",
+   "cleanseType": "water",
    "price": 5990,
    "priceFrom": false,
    "size": "40ml",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "normal",
+    "oily"
    ],
-   "avoidSkinTypes": [
-    "sensitive"
-   ],
+   "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 2,
-    "dullness": 1,
-    "aging": 1
+    "pores": 1,
+    "pigmentation": 1,
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 2
    },
    "keyIngredients": [
     "Niacinamide",
     "Vitamin E"
    ],
    "note": {
-    "en": "May cause dryness or stinging. Avoid the eye area. Always use sunscreen. Reapply every 2 hours when outdoors."
+    "en": "Avoid the eye area. Reapply every 2 hours when outdoors."
    },
    "shelf": "",
    "benefit": {
@@ -2961,6 +3153,7 @@
    "name": "Face Republic Purity Sun Essence",
    "brand": "Face Republic",
    "step": "sunscreen",
+   "cleanseType": "water",
    "price": 2290,
    "priceFrom": true,
    "size": "50ml",
@@ -2970,9 +3163,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
-    "dullness": 2,
-    "aging": 1
+    "acne": 1,
+    "pigmentation": 1,
+    "dullness": 1,
+    "aging": 2,
+    "dryness": 2,
+    "redness": 3
    },
    "keyIngredients": [
     "Niacinamide",
@@ -2998,6 +3194,7 @@
    "name": "MIGUHARA Daily Care Sun Cream Origin SPF 50+ PA+++",
    "brand": "MIGUHARA",
    "step": "sunscreen",
+   "cleanseType": "water",
    "price": 5990,
    "priceFrom": false,
    "size": "50ml",
@@ -3007,7 +3204,11 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3
+    "pigmentation": 1,
+    "dullness": 1,
+    "aging": 1,
+    "dryness": 3,
+    "redness": 2
    },
    "keyIngredients": [
     "SPF",
@@ -3034,18 +3235,24 @@
    "name": "MIGUHARA Daily Herb Sun Stick SPF50+ PA++++",
    "brand": "MIGUHARA",
    "step": "sunscreen",
+   "cleanseType": "water",
    "price": 5990,
    "priceFrom": false,
    "size": "20g",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "combination",
+    "oily",
+    "sensitive"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
-    "aging": 2,
-    "redness": 2
+    "acne": 1,
+    "pores": 2,
+    "pigmentation": 1,
+    "aging": 1,
+    "dryness": 1,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
@@ -3071,6 +3278,7 @@
    "name": "MIGUHARA Natural Whitening Sun Guard Cream Origin SPF50+/PA++++",
    "brand": "MIGUHARA",
    "step": "sunscreen",
+   "cleanseType": "water",
    "price": 9990,
    "priceFrom": false,
    "size": "50ml",
@@ -3080,9 +3288,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pores": 1,
     "pigmentation": 2,
-    "dullness": 1,
-    "aging": 1
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 2,
+    "redness": 2
    },
    "keyIngredients": [
     "SPF",
@@ -3109,6 +3320,7 @@
    "name": "Unleashia Niacinamide Banana Sun Serum  SPF50+ PA++++",
    "brand": "Unleashia",
    "step": "sunscreen",
+   "cleanseType": "water",
    "price": 6990,
    "priceFrom": false,
    "size": "40ml",
@@ -3118,7 +3330,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3
+    "pores": 1,
+    "pigmentation": 3,
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "SPF",
@@ -3145,17 +3362,22 @@
    "name": "Centellian24 360º Shot PDRN Glowing Eye Patch",
    "brand": "Centellian24",
    "step": "mask",
+   "cleanseType": "water",
    "price": 1290,
    "priceFrom": true,
-   "size": "",
+   "size": "6 Pairs",
    "inStock": true,
    "skinTypes": [
     "all"
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pigmentation": 2,
+    "dullness": 3,
     "aging": 3,
-    "darkcircles": 2
+    "darkcircles": 3,
+    "dryness": 3,
+    "redness": 2
    },
    "keyIngredients": [
     "PDRN",
@@ -3180,6 +3402,7 @@
    "name": "Centellian24 Madeca Derma Mask",
    "brand": "Centellian24",
    "step": "mask",
+   "cleanseType": "water",
    "price": 1290,
    "priceFrom": true,
    "size": "10 Pack",
@@ -3187,24 +3410,21 @@
    "skinTypes": [
     "all"
    ],
-   "avoidSkinTypes": [
-    "sensitive"
-   ],
+   "avoidSkinTypes": [],
    "concerns": {
-    "acne": 2,
-    "pigmentation": 3,
-    "dullness": 3,
+    "acne": 1,
+    "pigmentation": 2,
+    "dullness": 2,
     "aging": 2,
-    "redness": 2
+    "dryness": 3,
+    "redness": 3
    },
    "keyIngredients": [
     "Centella",
     "Niacinamide",
     "Peptides & Ceramides"
    ],
-   "note": {
-    "en": "Night use only. Not for use in pregnancy. Always use sunscreen the next day."
-   },
+   "note": {},
    "shelf": "",
    "benefit": {
     "en": "Soothing sheet mask with madecassoside and centella asiatica for sensitive, irritated skin."
@@ -3221,6 +3441,7 @@
    "name": "Centellian24 Madeca Lab Mask",
    "brand": "Centellian24",
    "step": "mask",
+   "cleanseType": "water",
    "price": 1290,
    "priceFrom": true,
    "size": "20 Pack (24ml x 20 Pcs)",
@@ -3231,9 +3452,11 @@
    "avoidSkinTypes": [],
    "concerns": {
     "acne": 2,
-    "pores": 3,
-    "pigmentation": 3,
-    "aging": 3,
+    "pores": 2,
+    "pigmentation": 2,
+    "dullness": 2,
+    "aging": 2,
+    "dryness": 3,
     "redness": 3
    },
    "keyIngredients": [
@@ -3257,18 +3480,22 @@
    "id": "centellian24-madeca-mela-capture-ampoule-pad",
    "name": "Centellian24 Madeca Mela Capture Ampoule Pad",
    "brand": "Centellian24",
-   "step": "mask",
+   "step": "toner",
+   "cleanseType": "water",
    "price": 9790,
    "priceFrom": false,
-   "size": "",
+   "size": "60 Pads",
    "inStock": true,
    "skinTypes": [
     "all"
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pores": 1,
     "pigmentation": 3,
-    "dullness": 2,
+    "dullness": 3,
+    "aging": 2,
+    "dryness": 2,
     "redness": 2
    },
    "keyIngredients": [
@@ -3292,11 +3519,12 @@
    "id": "dr-melaxin-peel-shot-exfoliant-white-rice-ampoule",
    "name": "Dr.Melaxin Peel Shot Exfoliant White Rice Ampoule",
    "brand": "Dr.Melaxin",
-   "step": "mask",
+   "step": "serum",
+   "cleanseType": "water",
    "price": 5290,
    "priceFrom": false,
    "size": "80ml",
-   "inStock": true,
+   "inStock": false,
    "skinTypes": [
     "all"
    ],
@@ -3304,11 +3532,12 @@
     "sensitive"
    ],
    "concerns": {
-    "acne": 3,
+    "acne": 2,
     "pores": 3,
     "pigmentation": 3,
     "dullness": 3,
-    "darkcircles": 2
+    "aging": 1,
+    "dryness": 2
    },
    "keyIngredients": [
     "AHA & BHA",
@@ -3318,7 +3547,7 @@
     "Hyaluronic Acid"
    ],
    "note": {
-    "en": "May cause dryness or stinging. Avoid the eye area. Always use sunscreen."
+    "en": "Use 1-2 times weekly at night. Patch test before use. Always use sunscreen."
    },
    "shelf": "",
    "benefit": {
@@ -3336,16 +3565,22 @@
    "name": "Face Republic Sleeping Beauty Face Mask",
    "brand": "Face Republic",
    "step": "mask",
+   "cleanseType": "water",
    "price": 990,
    "priceFrom": false,
-   "size": "",
+   "size": "1 Mask",
    "inStock": true,
    "skinTypes": [
     "all"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "dullness": 1,
+    "acne": 1,
+    "pores": 1,
+    "pigmentation": 2,
+    "dullness": 2,
+    "aging": 1,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -3369,17 +3604,21 @@
    "name": "LAPCOS 24K Gold Foil Premium Collagen Face Mask",
    "brand": "LAPCOS",
    "step": "mask",
+   "cleanseType": "water",
    "price": 1990,
    "priceFrom": false,
    "size": "1 Mask",
    "inStock": true,
    "skinTypes": [
-    "all"
+    "dry",
+    "normal"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "dullness": 1,
-    "aging": 3
+    "pigmentation": 1,
+    "dullness": 2,
+    "aging": 3,
+    "dryness": 3
    },
    "keyIngredients": [
     "Niacinamide",
@@ -3403,6 +3642,7 @@
    "name": "LAPCOS Daily Sheet Mask",
    "brand": "LAPCOS",
    "step": "mask",
+   "cleanseType": "water",
    "price": 1290,
    "priceFrom": true,
    "size": "5 Pack",
@@ -3413,8 +3653,11 @@
    "avoidSkinTypes": [],
    "concerns": {
     "acne": 1,
-    "pigmentation": 3,
+    "pores": 1,
+    "pigmentation": 2,
     "dullness": 2,
+    "aging": 2,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -3442,6 +3685,7 @@
    "name": "LAPCOS Daily Sheet Mask Variety Pack",
    "brand": "LAPCOS",
    "step": "mask",
+   "cleanseType": "water",
    "price": 7990,
    "priceFrom": false,
    "size": "7 Mask - 1 Pack",
@@ -3452,10 +3696,11 @@
    "avoidSkinTypes": [],
    "concerns": {
     "acne": 2,
-    "pores": 3,
+    "pores": 2,
     "pigmentation": 2,
-    "dullness": 1,
-    "aging": 3,
+    "dullness": 2,
+    "aging": 2,
+    "dryness": 3,
     "redness": 2
    },
    "keyIngredients": [
@@ -3484,9 +3729,10 @@
    "name": "LAPCOS Deep Collagen Glass Skin Overnight Mask",
    "brand": "LAPCOS",
    "step": "mask",
+   "cleanseType": "water",
    "price": 1990,
    "priceFrom": true,
-   "size": "",
+   "size": "1 Mask",
    "inStock": true,
    "skinTypes": [
     "all"
@@ -3494,8 +3740,11 @@
    "avoidSkinTypes": [],
    "concerns": {
     "pores": 2,
-    "dullness": 1,
-    "aging": 1
+    "pigmentation": 1,
+    "dullness": 3,
+    "aging": 3,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Hyaluronic Acid",
@@ -3518,6 +3767,7 @@
    "name": "LAPCOS Glutathione Radiance Rescue Brightening Sheet Mask",
    "brand": "LAPCOS",
    "step": "mask",
+   "cleanseType": "water",
    "price": 1990,
    "priceFrom": true,
    "size": "5 Pack",
@@ -3527,9 +3777,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pores": 2,
+    "pores": 1,
     "pigmentation": 3,
-    "dullness": 2
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 2,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide",
@@ -3553,6 +3806,7 @@
    "name": "LAPCOS Retinal Resurfacing Sheet Mask",
    "brand": "LAPCOS",
    "step": "mask",
+   "cleanseType": "water",
    "price": 1990,
    "priceFrom": true,
    "size": "5 Pack",
@@ -3564,10 +3818,12 @@
     "sensitive"
    ],
    "concerns": {
-    "pores": 1,
-    "dullness": 1,
+    "acne": 2,
+    "pores": 2,
+    "pigmentation": 2,
+    "dullness": 2,
     "aging": 3,
-    "redness": 2
+    "dryness": 2
    },
    "keyIngredients": [
     "Centella",
@@ -3593,6 +3849,7 @@
    "name": "MIGUHARA Big 3 Step Whitening Mask Pack Origin",
    "brand": "MIGUHARA",
    "step": "mask",
+   "cleanseType": "water",
    "price": 1990,
    "priceFrom": false,
    "size": "1.7ml+2ml+25ml",
@@ -3602,8 +3859,12 @@
    ],
    "avoidSkinTypes": [],
    "concerns": {
+    "pores": 1,
     "pigmentation": 3,
-    "dullness": 2
+    "dullness": 3,
+    "aging": 1,
+    "dryness": 3,
+    "redness": 1
    },
    "keyIngredients": [
     "Niacinamide",
@@ -3627,18 +3888,22 @@
    "name": "MIGUHARA Rose Collagen Dewy Glow Gel Mask",
    "brand": "MIGUHARA",
    "step": "mask",
+   "cleanseType": "water",
    "price": 1990,
    "priceFrom": true,
-   "size": "",
+   "size": "1 Mask",
    "inStock": true,
    "skinTypes": [
     "all"
    ],
    "avoidSkinTypes": [],
    "concerns": {
-    "pigmentation": 3,
-    "dullness": 2,
-    "aging": 3
+    "pores": 1,
+    "pigmentation": 2,
+    "dullness": 3,
+    "aging": 3,
+    "dryness": 3,
+    "redness": 2
    },
    "keyIngredients": [
     "Niacinamide",
@@ -3662,6 +3927,7 @@
    "name": "MIGUHARA Rose Collagen Wrapping Peel-off Mask Pack",
    "brand": "MIGUHARA",
    "step": "mask",
+   "cleanseType": "water",
    "price": 9990,
    "priceFrom": false,
    "size": "60ml",
@@ -3673,10 +3939,11 @@
     "sensitive"
    ],
    "concerns": {
-    "pores": 3,
-    "pigmentation": 3,
-    "dullness": 2,
-    "aging": 3
+    "pores": 2,
+    "pigmentation": 1,
+    "dullness": 3,
+    "aging": 3,
+    "dryness": 3
    },
    "keyIngredients": [
     "Collagen",
@@ -3684,7 +3951,7 @@
     "Niacinamide"
    ],
    "note": {
-    "en": "May cause dryness or stinging. Avoid the eye area. Always use sunscreen."
+    "en": "Avoid the eye and brow area."
    },
    "shelf": "",
    "benefit": {

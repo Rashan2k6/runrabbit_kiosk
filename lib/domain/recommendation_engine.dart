@@ -23,10 +23,12 @@ class RecommendationResult {
   const RecommendationResult({
     required this.recommendations,
     required this.emptySteps,
+    this.missingOilCleanser = false,
   });
 
   final List<Recommendation> recommendations;
   final List<Step> emptySteps;
+  final bool missingOilCleanser;
 }
 
 class BrandRoutine {
@@ -34,6 +36,7 @@ class BrandRoutine {
     required this.brand,
     required this.items,
     required this.missingSteps,
+    this.missingOilCleanser = false,
     required this.totalScore,
     required this.totalPrice,
   });
@@ -41,6 +44,7 @@ class BrandRoutine {
   final String brand;
   final List<Recommendation> items;
   final Set<Step> missingSteps;
+  final bool missingOilCleanser;
   final int totalScore;
   final int totalPrice;
 }
@@ -116,6 +120,7 @@ class RecommendationEngine {
     required Set<String> concerns,
     required Set<Step> steps,
     bool sensitive = false,
+    bool doubleCleanse = false,
   }) {
     final allowMask = steps.contains(Step.mask);
     final rated = products
@@ -124,7 +129,8 @@ class RecommendationEngine {
             !_isExcludedAuxiliaryProduct(p, allowMask: allowMask) &&
             (skinType == null || !p.avoidSkinTypes.contains(skinType)) &&
             (!sensitive || !p.avoidSkinTypes.contains('sensitive')) &&
-            steps.contains(p.step))
+            steps.contains(p.step) &&
+            !(p.step == Step.cleanser && p.cleanseType == 'exfoliant'))
         .map((p) => _rate(p, skinType, concerns, sensitive: sensitive))
         .toList();
 
@@ -136,20 +142,57 @@ class RecommendationEngine {
             ? 1
             : 2;
 
-    for (final step in Step.values.where(steps.contains)) {
-      final stepCandidates =
-          rated.where((r) => r.product.step == step).toList()..sort(_compare);
+    Recommendation? oilCleanserRec;
+    var missingOilCleanser = false;
 
-      if (stepCandidates.isEmpty) {
-        emptySteps.add(step);
+    if (doubleCleanse && steps.contains(Step.cleanser)) {
+      final oilCandidates = rated
+          .where((r) =>
+              r.product.step == Step.cleanser &&
+              r.product.cleanseType == 'oil')
+          .toList()
+        ..sort(_compare);
+
+      if (oilCandidates.isNotEmpty) {
+        oilCleanserRec = oilCandidates.first;
       } else {
-        picked.addAll(stepCandidates.take(limit));
+        missingOilCleanser = true;
+      }
+    }
+
+    for (final step in Step.values.where(steps.contains)) {
+      if (step == Step.cleanser) {
+        if (oilCleanserRec != null) {
+          picked.add(oilCleanserRec);
+        }
+        final waterCandidates = rated
+            .where((r) =>
+                r.product.step == Step.cleanser &&
+                r.product.cleanseType == 'water')
+            .toList()
+          ..sort(_compare);
+
+        if (waterCandidates.isEmpty) {
+          emptySteps.add(Step.cleanser);
+        } else {
+          picked.addAll(waterCandidates.take(limit));
+        }
+      } else {
+        final stepCandidates =
+            rated.where((r) => r.product.step == step).toList()..sort(_compare);
+
+        if (stepCandidates.isEmpty) {
+          emptySteps.add(step);
+        } else {
+          picked.addAll(stepCandidates.take(limit));
+        }
       }
     }
 
     return RecommendationResult(
       recommendations: picked,
       emptySteps: emptySteps,
+      missingOilCleanser: missingOilCleanser,
     );
   }
 
@@ -162,6 +205,7 @@ class RecommendationEngine {
     required Set<Step> steps,
     required String brand,
     bool sensitive = false,
+    bool doubleCleanse = false,
   }) {
     final brandNorm = brand.trim().toLowerCase();
     final brandProducts = products
@@ -174,6 +218,7 @@ class RecommendationEngine {
       concerns: concerns,
       steps: steps,
       sensitive: sensitive,
+      doubleCleanse: doubleCleanse,
     );
   }
 
@@ -198,6 +243,7 @@ class RecommendationEngine {
     required Set<String> concerns,
     required Set<Step> steps,
     bool sensitive = false,
+    bool doubleCleanse = false,
   }) {
     if (steps.isEmpty) return const [];
 
@@ -221,6 +267,7 @@ class RecommendationEngine {
         steps: steps,
         brand: displayBrand,
         sensitive: sensitive,
+        doubleCleanse: doubleCleanse,
       );
 
       final items = result.recommendations;
@@ -241,6 +288,7 @@ class RecommendationEngine {
         brand: displayBrand,
         items: items,
         missingSteps: missingSteps,
+        missingOilCleanser: result.missingOilCleanser,
         totalScore: totalScore,
         totalPrice: totalPrice,
       ));

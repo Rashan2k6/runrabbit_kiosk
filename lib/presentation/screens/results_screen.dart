@@ -38,6 +38,7 @@ class ResultsScreen extends StatelessWidget {
       concerns: flow.concerns,
       steps: flow.steps,
       sensitive: flow.sensitive,
+      doubleCleanse: flow.doubleCleanse,
     );
     final bestMatchRecs = bestMatchResult.recommendations;
 
@@ -47,6 +48,7 @@ class ResultsScreen extends StatelessWidget {
       concerns: flow.concerns,
       steps: flow.steps,
       sensitive: flow.sensitive,
+      doubleCleanse: flow.doubleCleanse,
     );
 
     BrandRoutine? activeBrandRoutine;
@@ -77,14 +79,33 @@ class ResultsScreen extends StatelessWidget {
     final total = selectedProducts.fold<int>(0, (sum, p) => sum + p.price);
     final hasFrom = selectedProducts.any((p) => p.priceFrom);
 
+    int shiftedStepNumber(Step step) {
+      switch (step) {
+        case Step.cleanser:
+          return 2;
+        case Step.toner:
+          return 3;
+        case Step.serum:
+          return 4;
+        case Step.moisturiser:
+          return 5;
+        case Step.sunscreen:
+          return 6;
+        case Step.mask:
+          return 7;
+      }
+    }
+
     final gridChildren = <Widget>[];
     if (activeBrandRoutine != null) {
-      for (final step in Step.values.where(flow.steps.contains)) {
-        if (activeBrandRoutine.missingSteps.contains(step)) {
-          gridChildren.add(_MissingBrandStepCard(step: step, s: s, a: a));
-        } else {
-          for (final rec in activeBrandRoutine.items
-              .where((r) => r.product.step == step)) {
+      if (flow.doubleCleanse && flow.steps.contains(Step.cleanser)) {
+        final oilRecs = activeBrandRoutine.items
+            .where((r) =>
+                r.product.step == Step.cleanser &&
+                r.product.cleanseType == 'oil')
+            .toList();
+        if (oilRecs.isNotEmpty) {
+          for (final rec in oilRecs) {
             final isSelected = selectedProductIds.contains(rec.product.id);
             gridChildren.add(
               ProductCard(
@@ -93,6 +114,63 @@ class ResultsScreen extends StatelessWidget {
                 sensitive: flow.sensitive,
                 s: s,
                 selected: isSelected,
+                customStepLabel:
+                    '${s.stepNumber(1)} · ${s.t('oilCleanser').toUpperCase()}',
+                onToggle: () => flow.toggleProductSelection(
+                  activeBrandRoutine?.brand,
+                  rec.product.id,
+                  allTabProductIds: currentTabProductIds,
+                ),
+              ),
+            );
+          }
+        } else {
+          gridChildren.add(
+            _MissingBrandStepCard(
+              step: Step.cleanser,
+              s: s,
+              a: a,
+              customLabel:
+                  '${s.stepNumber(1)} · ${s.t('oilCleanser').toUpperCase()}',
+              message: s.t('notInBrand'),
+            ),
+          );
+        }
+      }
+
+      for (final step in Step.values.where(flow.steps.contains)) {
+        if (activeBrandRoutine.missingSteps.contains(step)) {
+          final stepNum =
+              flow.doubleCleanse && flow.steps.contains(Step.cleanser)
+                  ? shiftedStepNumber(step)
+                  : null;
+          gridChildren.add(
+            _MissingBrandStepCard(
+              step: step,
+              s: s,
+              a: a,
+              customLabel: stepNum != null
+                  ? '${s.stepNumber(stepNum)} · ${s.step(step.name).toUpperCase()}'
+                  : null,
+            ),
+          );
+        } else {
+          for (final rec in activeBrandRoutine.items.where((r) =>
+              r.product.step == step &&
+              !(step == Step.cleanser && r.product.cleanseType == 'oil'))) {
+            final isSelected = selectedProductIds.contains(rec.product.id);
+            final stepLabel =
+                flow.doubleCleanse && flow.steps.contains(Step.cleanser)
+                    ? '${s.stepNumber(shiftedStepNumber(step))} · ${s.step(step.name).toUpperCase()}'
+                    : null;
+            gridChildren.add(
+              ProductCard(
+                rec: rec,
+                skinType: skin,
+                sensitive: flow.sensitive,
+                s: s,
+                selected: isSelected,
+                customStepLabel: stepLabel,
                 onToggle: () => flow.toggleProductSelection(
                   activeBrandRoutine?.brand,
                   rec.product.id,
@@ -104,8 +182,54 @@ class ResultsScreen extends StatelessWidget {
         }
       }
     } else {
-      for (final rec in bestMatchRecs) {
+      if (flow.doubleCleanse && flow.steps.contains(Step.cleanser)) {
+        final oilRecs = bestMatchRecs
+            .where((r) =>
+                r.product.step == Step.cleanser &&
+                r.product.cleanseType == 'oil')
+            .toList();
+        if (oilRecs.isNotEmpty) {
+          for (final rec in oilRecs) {
+            final isSelected = selectedProductIds.contains(rec.product.id);
+            gridChildren.add(
+              ProductCard(
+                rec: rec,
+                skinType: skin,
+                sensitive: flow.sensitive,
+                s: s,
+                selected: isSelected,
+                customStepLabel:
+                    '${s.stepNumber(1)} · ${s.t('oilCleanser').toUpperCase()}',
+                onToggle: () => flow.toggleProductSelection(
+                  activeBrandRoutine?.brand,
+                  rec.product.id,
+                  allTabProductIds: currentTabProductIds,
+                ),
+              ),
+            );
+          }
+        } else {
+          gridChildren.add(
+            _MissingBrandStepCard(
+              step: Step.cleanser,
+              s: s,
+              a: a,
+              customLabel:
+                  '${s.stepNumber(1)} · ${s.t('oilCleanser').toUpperCase()}',
+              message: s.t('noOilCleanser'),
+            ),
+          );
+        }
+      }
+
+      for (final rec in bestMatchRecs.where((r) =>
+          !(r.product.step == Step.cleanser &&
+              r.product.cleanseType == 'oil'))) {
         final isSelected = selectedProductIds.contains(rec.product.id);
+        final stepLabel =
+            flow.doubleCleanse && flow.steps.contains(Step.cleanser)
+                ? '${s.stepNumber(shiftedStepNumber(rec.product.step))} · ${s.step(rec.product.step.name).toUpperCase()}'
+                : null;
         gridChildren.add(
           ProductCard(
             rec: rec,
@@ -113,6 +237,7 @@ class ResultsScreen extends StatelessWidget {
             sensitive: flow.sensitive,
             s: s,
             selected: isSelected,
+            customStepLabel: stepLabel,
             onToggle: () => flow.toggleProductSelection(
               activeBrandRoutine?.brand,
               rec.product.id,
@@ -152,6 +277,16 @@ class ResultsScreen extends StatelessWidget {
                     brandRoutines: brandRoutines,
                     selectedBrand: activeBrandRoutine?.brand,
                     onSelect: flow.selectBrandTab,
+                    s: s,
+                    a: a,
+                  ),
+                  SizedBox(height: a.s(12)),
+                ],
+
+                // Double Cleanse Toggle (only shown when cleanser step is selected)
+                if (flow.steps.contains(Step.cleanser)) ...[
+                  _DoubleCleanseToggleRow(
+                    flow: flow,
                     s: s,
                     a: a,
                   ),
@@ -272,6 +407,20 @@ class ResultsScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (flow.pricesUpdatedAt != null) ...[
+                  SizedBox(height: a.s(10)),
+                  Text(
+                    s.t('pricesUpdated', {
+                      'dateTime': _formatUpdatedAt(flow.pricesUpdatedAt!),
+                    }),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: a.s(11.5),
+                      color: Brand.mutedText,
+                      height: s.lineHeight(1.3),
+                    ),
+                  ),
+                ],
                 SizedBox(height: a.s(16)),
               ],
             ),
@@ -280,6 +429,30 @@ class ResultsScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+String _formatUpdatedAt(DateTime dt) {
+  final local = dt.toLocal();
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  final day = local.day.toString().padLeft(2, '0');
+  final month = months[local.month - 1];
+  final year = local.year;
+  final hour = local.hour.toString().padLeft(2, '0');
+  final minute = local.minute.toString().padLeft(2, '0');
+  return '$day $month $year, $hour:$minute';
 }
 
 class _BrandTabBar extends StatelessWidget {
@@ -386,16 +559,108 @@ class _BrandTabBar extends StatelessWidget {
   }
 }
 
+class _DoubleCleanseToggleRow extends StatelessWidget {
+  const _DoubleCleanseToggleRow({
+    required this.flow,
+    required this.s,
+    required this.a,
+  });
+
+  final KioskFlow flow;
+  final Strings s;
+  final Adaptive a;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Brand.surface,
+        borderRadius: BorderRadius.circular(Brand.radius),
+        border: Border.all(color: Brand.outline, width: 1.2),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Brand.radius),
+          onTap: () => flow.setDoubleCleanse(!flow.doubleCleanse),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: a.s(16),
+              vertical: a.s(10),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: a.s(36),
+                  height: a.s(36),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: flow.doubleCleanse
+                        ? Brand.primary.withValues(alpha: 0.08)
+                        : Brand.surfaceSubtle,
+                  ),
+                  child: Icon(
+                    Icons.opacity_rounded,
+                    size: a.s(20),
+                    color: flow.doubleCleanse ? Brand.primary : Brand.mutedText,
+                  ),
+                ),
+                SizedBox(width: a.s(12)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        s.t('doubleCleanse'),
+                        style: TextStyle(
+                          fontSize: a.s(15),
+                          fontWeight: FontWeight.w700,
+                          color: Brand.primary,
+                        ),
+                      ),
+                      SizedBox(height: a.s(2)),
+                      Text(
+                        s.t('doubleCleanseHint'),
+                        style: TextStyle(
+                          fontSize: a.s(12),
+                          fontWeight: FontWeight.w500,
+                          color: Brand.mutedText,
+                          height: s.lineHeight(1.2),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(width: a.s(8)),
+                Switch.adaptive(
+                  value: flow.doubleCleanse,
+                  onChanged: flow.setDoubleCleanse,
+                  activeTrackColor: Brand.primary,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _MissingBrandStepCard extends StatelessWidget {
   const _MissingBrandStepCard({
     required this.step,
     required this.s,
     required this.a,
+    this.customLabel,
+    this.message,
   });
 
   final Step step;
   final Strings s;
   final Adaptive a;
+  final String? customLabel;
+  final String? message;
 
   @override
   Widget build(BuildContext context) {
@@ -423,7 +688,7 @@ class _MissingBrandStepCard extends StatelessWidget {
                 border: Border.all(color: Brand.outlineLight),
               ),
               child: Text(
-                s.step(step.name).toUpperCase(),
+                customLabel ?? s.step(step.name).toUpperCase(),
                 style: TextStyle(
                   fontSize: a.s(11),
                   fontWeight: FontWeight.w800,
@@ -440,7 +705,7 @@ class _MissingBrandStepCard extends StatelessWidget {
             ),
             SizedBox(height: a.s(12)),
             Text(
-              s.t('notInBrand'),
+              message ?? s.t('notInBrand'),
               textAlign: TextAlign.center,
               softWrap: true,
               style: TextStyle(

@@ -24,12 +24,14 @@ Product _makeTestProduct({
   required Step step,
   required int price,
   bool priceFrom = false,
+  String cleanseType = 'water',
 }) {
   return Product(
     id: id,
     name: name,
     brand: brand,
     step: step,
+    cleanseType: cleanseType,
     price: price,
     priceFrom: priceFrom,
     inStock: true,
@@ -479,101 +481,269 @@ void main() {
 
       expect(find.text('Selected 3 of 3'), findsOneWidget);
     });
+
+    testWidgets('Double cleanse toggle shows, shifts step numbers, and updates total',
+        (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      final flow = KioskFlow(initialLang: 'en');
+      flow.stage = Stage.results;
+      flow.skinType = 'oily';
+      flow.concerns.add('acne');
+      flow.steps.addAll([Step.cleanser, Step.toner]);
+
+      final testProducts = [
+        _makeTestProduct(
+          id: 'oil-1',
+          name: 'Deep Cleansing Oil',
+          brand: 'BrandAlpha',
+          step: Step.cleanser,
+          cleanseType: 'oil',
+          price: 3500,
+        ),
+        _makeTestProduct(
+          id: 'water-1',
+          name: 'Bubble Cleansing Foam',
+          brand: 'BrandAlpha',
+          step: Step.cleanser,
+          cleanseType: 'water',
+          price: 2000,
+        ),
+        _makeTestProduct(
+          id: 'toner-1',
+          name: 'Hydrating Toner',
+          brand: 'BrandAlpha',
+          step: Step.toner,
+          price: 2500,
+        ),
+      ];
+
+      const s = Strings('en');
+      await tester.pumpWidget(MaterialApp(
+        theme: buildTheme('en'),
+        home: ListenableBuilder(
+          listenable: flow,
+          builder: (context, _) => ResultsScreen(
+            flow: flow,
+            s: s,
+            products: testProducts,
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+
+      // With doubleCleanse off:
+      // Oil cleanser is NOT shown, only water cleanser (STEP 1 · CLEANSER) and toner (STEP 2 · TONER)
+      expect(find.text('Double cleanse'), findsOneWidget);
+      expect(find.text('STEP 1 · CLEANSER'), findsOneWidget);
+      expect(find.text('STEP 2 · TONER'), findsOneWidget);
+      expect(find.text('STEP 1 · OIL CLEANSER'), findsNothing);
+      // Total = water (2000) + toner (2500) = 4500
+      expect(find.text('Total: Rs. 4,500'), findsOneWidget);
+      expect(find.text('Selected 2 of 2'), findsOneWidget);
+
+      // Turn doubleCleanse ON by tapping toggle
+      await tester.tap(find.text('Double cleanse'));
+      await tester.pumpAndSettle();
+
+      expect(flow.doubleCleanse, isTrue);
+      // Now oil cleanser appears: STEP 1 · OIL CLEANSER, water: STEP 2 · CLEANSER, toner: STEP 3 · TONER
+      expect(find.text('STEP 1 · OIL CLEANSER'), findsOneWidget);
+      expect(find.text('STEP 2 · CLEANSER'), findsOneWidget);
+      expect(find.text('STEP 3 · TONER'), findsOneWidget);
+      // Total = oil (3500) + water (2000) + toner (2500) = 8000
+      expect(find.text('Total: Rs. 8,000'), findsOneWidget);
+      expect(find.text('Selected 3 of 3'), findsOneWidget);
+
+      // Untick oil cleanser
+      final oilCard = find.ancestor(
+        of: find.text('Deep Cleansing Oil'),
+        matching: find.byType(ProductCard),
+      );
+      await tester.ensureVisible(oilCard);
+      await tester.pumpAndSettle();
+      await tester.tap(oilCard);
+      await tester.pumpAndSettle();
+
+      // Total becomes 4500
+      expect(find.text('Total: Rs. 4,500'), findsOneWidget);
+      expect(find.text('Selected 2 of 3'), findsOneWidget);
+    });
+
+    testWidgets('Brand without oil cleanser still qualifies and shows missing slot',
+        (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      final flow = KioskFlow(initialLang: 'en');
+      flow.stage = Stage.results;
+      flow.skinType = 'oily';
+      flow.concerns.add('acne');
+      flow.steps.addAll([Step.cleanser, Step.toner, Step.serum, Step.moisturiser]);
+      flow.doubleCleanse = true;
+      flow.selectedBrandTab = 'BrandNoOil';
+
+      final testProducts = [
+        _makeTestProduct(
+          id: 'no-oil-water',
+          name: 'Water Cleanser No Oil',
+          brand: 'BrandNoOil',
+          step: Step.cleanser,
+          cleanseType: 'water',
+          price: 2000,
+        ),
+        _makeTestProduct(
+          id: 'no-oil-toner',
+          name: 'Toner No Oil',
+          brand: 'BrandNoOil',
+          step: Step.toner,
+          price: 2500,
+        ),
+        _makeTestProduct(
+          id: 'no-oil-serum',
+          name: 'Serum No Oil',
+          brand: 'BrandNoOil',
+          step: Step.serum,
+          price: 3000,
+        ),
+        _makeTestProduct(
+          id: 'no-oil-moist',
+          name: 'Moisturiser No Oil',
+          brand: 'BrandNoOil',
+          step: Step.moisturiser,
+          price: 3500,
+        ),
+      ];
+
+      const s = Strings('en');
+      await tester.pumpWidget(MaterialApp(
+        theme: buildTheme('en'),
+        home: ListenableBuilder(
+          listenable: flow,
+          builder: (context, _) => ResultsScreen(
+            flow: flow,
+            s: s,
+            products: testProducts,
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+
+      // Missing slot for oil cleanser appears
+      expect(find.text('STEP 1 · OIL CLEANSER'), findsOneWidget);
+      expect(find.text('Not available in this brand'), findsOneWidget);
+      expect(find.text('STEP 2 · CLEANSER'), findsOneWidget);
+    });
   });
 
   group('Results screen overflow across orientations and languages', () {
     for (final lang in const ['en', 'si']) {
-      for (final size in const [
-        Size(480, 800),
-        Size(800, 480),
-        Size(800, 1280),
-        Size(1280, 800),
-        Size(1600, 2560),
-        Size(2560, 1600),
-      ]) {
-        testWidgets(
-            'Results screen does not overflow at ${size.width}x${size.height} in $lang',
-            (tester) async {
-          tester.view.physicalSize = size;
-          tester.view.devicePixelRatio = 1;
-          addTearDown(tester.view.reset);
+      for (final doubleCleanse in const [false, true]) {
+        for (final size in const [
+          Size(480, 800),
+          Size(800, 480),
+          Size(800, 1280),
+          Size(1280, 800),
+          Size(1600, 2560),
+          Size(2560, 1600),
+        ]) {
+          testWidgets(
+              'Results screen does not overflow at ${size.width}x${size.height} in $lang (doubleCleanse: $doubleCleanse)',
+              (tester) async {
+            tester.view.physicalSize = size;
+            tester.view.devicePixelRatio = 1;
+            addTearDown(tester.view.reset);
 
-          final flow = KioskFlow(initialLang: lang);
-          flow.stage = Stage.results;
-          flow.skinType = 'combination';
-          flow.sensitive = true;
-          flow.concerns.add('acne');
-          flow.steps.addAll([
-            Step.cleanser,
-            Step.toner,
-            Step.serum,
-            Step.moisturiser,
-            Step.sunscreen,
-          ]);
+            final flow = KioskFlow(initialLang: lang);
+            flow.stage = Stage.results;
+            flow.skinType = 'combination';
+            flow.sensitive = true;
+            flow.concerns.add('acne');
+            flow.steps.addAll([
+              Step.cleanser,
+              Step.toner,
+              Step.serum,
+              Step.moisturiser,
+              Step.sunscreen,
+            ]);
+            flow.doubleCleanse = doubleCleanse;
 
-          final testProducts = [
-            _makeTestProduct(
-              id: 'p1',
-              name: 'Advanced Cleansing Foam with Hydrating Botanicals',
-              brand: 'BrandAlpha',
-              step: Step.cleanser,
-              price: 3200,
-            ),
-            _makeTestProduct(
-              id: 'p2',
-              name: 'Soothing Calming Toner with Centella Asiatica',
-              brand: 'BrandAlpha',
-              step: Step.toner,
-              price: 4500,
-              priceFrom: true,
-            ),
-            _makeTestProduct(
-              id: 'p3',
-              name: 'Glow Deep Serum Rice and Arbutin',
-              brand: 'BrandBeta',
-              step: Step.serum,
-              price: 5900,
-            ),
-            _makeTestProduct(
-              id: 'p4',
-              name: 'Red Bean Water Gel Light Moisturiser',
-              brand: 'BrandBeta',
-              step: Step.moisturiser,
-              price: 6200,
-            ),
-            _makeTestProduct(
-              id: 'p5',
-              name: 'Relief Sun Rice and Probiotics Sunscreen SPF50',
-              brand: 'BrandBeta',
-              step: Step.sunscreen,
-              price: 4900,
-            ),
-          ];
-
-          final s = Strings(lang);
-          await tester.pumpWidget(MaterialApp(
-            theme: buildTheme(lang),
-            home: ListenableBuilder(
-              listenable: flow,
-              builder: (context, _) => ResultsScreen(
-                flow: flow,
-                s: s,
-                products: testProducts,
+            final testProducts = [
+              _makeTestProduct(
+                id: 'p0',
+                name: 'Madeca Deep Cleansing Oil',
+                brand: 'BrandAlpha',
+                step: Step.cleanser,
+                cleanseType: 'oil',
+                price: 3800,
               ),
-            ),
-          ));
-          await tester.pumpAndSettle();
+              _makeTestProduct(
+                id: 'p1',
+                name: 'Advanced Cleansing Foam with Hydrating Botanicals',
+                brand: 'BrandAlpha',
+                step: Step.cleanser,
+                cleanseType: 'water',
+                price: 3200,
+              ),
+              _makeTestProduct(
+                id: 'p2',
+                name: 'Soothing Calming Toner with Centella Asiatica',
+                brand: 'BrandAlpha',
+                step: Step.toner,
+                price: 4500,
+                priceFrom: true,
+              ),
+              _makeTestProduct(
+                id: 'p3',
+                name: 'Glow Deep Serum Rice and Arbutin',
+                brand: 'BrandBeta',
+                step: Step.serum,
+                price: 5900,
+              ),
+              _makeTestProduct(
+                id: 'p4',
+                name: 'Red Bean Water Gel Light Moisturiser',
+                brand: 'BrandBeta',
+                step: Step.moisturiser,
+                price: 6200,
+              ),
+              _makeTestProduct(
+                id: 'p5',
+                name: 'Relief Sun Rice and Probiotics Sunscreen SPF50',
+                brand: 'BrandBeta',
+                step: Step.sunscreen,
+                price: 4900,
+              ),
+            ];
 
-          expect(tester.takeException(), isNull);
+            final s = Strings(lang);
+            await tester.pumpWidget(MaterialApp(
+              theme: buildTheme(lang),
+              home: ListenableBuilder(
+                listenable: flow,
+                builder: (context, _) => ResultsScreen(
+                  flow: flow,
+                  s: s,
+                  products: testProducts,
+                ),
+              ),
+            ));
+            await tester.pumpAndSettle();
 
-          // Verify with 0 selection as well (to test selectToSeeTotal layout)
-          for (final p in testProducts) {
-            flow.toggleProductSelection(null, p.id,
-                allTabProductIds: testProducts.map((e) => e.id));
-          }
-          await tester.pumpAndSettle();
-          expect(tester.takeException(), isNull);
-        });
+            expect(tester.takeException(), isNull);
+
+            // Verify with 0 selection as well (to test selectToSeeTotal layout)
+            for (final p in testProducts) {
+              flow.toggleProductSelection(null, p.id,
+                  allTabProductIds: testProducts.map((e) => e.id));
+            }
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull);
+          });
+        }
       }
     }
   });

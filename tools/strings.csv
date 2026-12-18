@@ -20,6 +20,11 @@ selectedCount,Selected {n} of {total},"තෝරාගත්: {total} න් {n}
 totalLabel,Total,මුළු මුදල,no
 selectToSeeTotal,Select products to see the total,මුළු මුදල බැලීමට නිෂ්පාදන තෝරන්න,no
 estimatedNote,Estimated total. Ask our team to complete your purchase.,ඇස්තමේන්තුගත මුළු මුදල. මිලදී ගැනීම සම්පූර්ණ කිරීමට අපගේ කණ්ඩායමෙන් විමසන්න.,no
+pricesUpdated,Prices updated {dateTime},මිල ගණන් යාවත්කාලීන කළේ {dateTime},no
+doubleCleanse,Double cleanse,ද්විත්ව පිරිසිදු කිරීම,no
+doubleCleanseHint,"Oil cleanser first, then your cleanser","මුලින්ම තෙල් ක්ලෙන්සරය, ඉන්පසු ඔබේ ක්ලෙන්සරය",no
+oilCleanser,Oil cleanser,තෙල් ක්ලෙන්සරය,no
+noOilCleanser,No oil cleanser available,තෙල් ක්ලෙන්සරයක් නොමැත,no
 notInBrand,Not available in this brand,මෙම සන්නාමයේ නොමැත,no
 brandRoutineHint,Or choose a single brand's routine,නැතහොත් එක සන්නාමයක රුටිනයක් තෝරන්න,no
 back,Back,ආපසු,yes

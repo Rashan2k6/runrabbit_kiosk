@@ -27,7 +27,8 @@ class KioskApp extends StatelessWidget {
     Duration? standardWarnFor,
     Duration? resultsWarnAfter,
     Duration? resultsWarnFor,
-  })  : repository = repository ?? JsonProductRepository(),
+    this.liveRefreshInterval = const Duration(minutes: 60),
+  })  : repository = repository ?? LiveProductRepository(),
         standardWarnAfter = standardWarnAfter ??
             (idleTimeout != null
                 ? idleTimeout * 0.75
@@ -61,6 +62,9 @@ class KioskApp extends StatelessWidget {
   /// How long the idle warning is displayed on the Results screen before resetting.
   final Duration resultsWarnFor;
 
+  /// Interval between automatic live feed refreshes while on the welcome screen.
+  final Duration liveRefreshInterval;
+
   /// Compatibility getter for legacy callers.
   Duration get idleTimeout => standardWarnAfter + standardWarnFor;
 
@@ -83,6 +87,7 @@ class KioskApp extends StatelessWidget {
         standardWarnFor: standardWarnFor,
         resultsWarnAfter: resultsWarnAfter,
         resultsWarnFor: resultsWarnFor,
+        liveRefreshInterval: liveRefreshInterval,
       ),
     );
   }
@@ -98,6 +103,7 @@ class KioskHome extends StatefulWidget {
     this.standardWarnFor = const Duration(seconds: 15),
     this.resultsWarnAfter = const Duration(seconds: 75),
     this.resultsWarnFor = const Duration(seconds: 15),
+    this.liveRefreshInterval = const Duration(minutes: 60),
     Duration? idleTimeout,
   }) : _legacyIdleTimeout = idleTimeout;
 
@@ -108,6 +114,7 @@ class KioskHome extends StatefulWidget {
   final Duration standardWarnFor;
   final Duration resultsWarnAfter;
   final Duration resultsWarnFor;
+  final Duration liveRefreshInterval;
   final Duration? _legacyIdleTimeout;
 
   Duration get effectiveStandardWarnAfter =>
@@ -126,29 +133,73 @@ class KioskHome extends StatefulWidget {
 class _KioskHomeState extends State<KioskHome> {
   late final KioskFlow _flow =
       widget.flow ?? KioskFlow(initialLang: widget.initialLang);
-  late final Future<List<Product>> _products = widget.repository.loadAll();
+  late final Future<List<Product>> _products;
 
   Timer? _warnTimer;
   Timer? _resetTimer;
   Timer? _countdownTicker;
+  Timer? _liveRefreshTimer;
 
   bool _showWarning = false;
   int _secondsRemaining = 0;
+  bool _isRefreshingLive = false;
+  LiveRefreshResult? _pendingLiveRefresh;
 
   @override
   void initState() {
     super.initState();
     _flow.addListener(_onFlowChanged);
+    _products = widget.repository.loadAll().then((loaded) {
+      if (mounted && _flow.products.isEmpty) {
+        _flow.setProducts(loaded);
+      }
+      if (mounted && widget.repository is LiveProductRepository) {
+        _scheduleLiveRefresh();
+      }
+      return loaded;
+    });
   }
 
   @override
   void dispose() {
     _cancelAllTimers();
+    _liveRefreshTimer?.cancel();
+    _liveRefreshTimer = null;
     _flow.removeListener(_onFlowChanged);
     if (widget.flow == null) {
       _flow.dispose();
     }
     super.dispose();
+  }
+
+  void _scheduleLiveRefresh() {
+    if (_flow.stage == Stage.idle) {
+      unawaited(_refreshLiveFeed());
+    }
+    _liveRefreshTimer?.cancel();
+    _liveRefreshTimer = Timer.periodic(
+      widget.liveRefreshInterval,
+      (_) => unawaited(_refreshLiveFeed()),
+    );
+  }
+
+  Future<void> _refreshLiveFeed() async {
+    final repo = widget.repository;
+    if (repo is! LiveProductRepository) return;
+    if (!mounted || _flow.stage != Stage.idle || _isRefreshingLive) return;
+
+    _isRefreshingLive = true;
+    try {
+      final result = await repo.refresh();
+      if (!mounted || result == null) return;
+      if (_flow.stage == Stage.idle) {
+        _flow.setProducts(result.products, updatedAt: result.updatedAt);
+      } else {
+        _pendingLiveRefresh = result;
+      }
+    } finally {
+      _isRefreshingLive = false;
+    }
   }
 
   void _onFlowChanged() {
@@ -158,6 +209,11 @@ class _KioskHomeState extends State<KioskHome> {
         setState(() {
           _showWarning = false;
         });
+      }
+      final pending = _pendingLiveRefresh;
+      if (pending != null) {
+        _pendingLiveRefresh = null;
+        _flow.setProducts(pending.products, updatedAt: pending.updatedAt);
       }
       return;
     }
@@ -291,7 +347,9 @@ class _KioskHomeState extends State<KioskHome> {
                           return ResultsScreen(
                             flow: _flow,
                             s: s,
-                            products: snap.data!,
+                            products: _flow.products.isNotEmpty
+                                ? _flow.products
+                                : snap.data!,
                           );
                       }
                     },

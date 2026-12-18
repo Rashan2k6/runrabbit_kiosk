@@ -188,12 +188,22 @@ def guess(p, C):
     prices = sorted({v['price'] for v in p['variants']})
     if len(p['variants']) > 1:
         notes.append(f'{len(p["variants"])} variants, shown from Rs. {int(prices[0])}')
-    return dict(include=include, step=step, size=size, skin_types=';'.join(skin),
+    cleanse_type = ''
+    if step == 'cleanser':
+        text = (r['Title'] + ' ' + cat).lower()
+        if any(k in text for k in ['oil', 'balm']):
+            cleanse_type = 'oil'
+        elif any(k in text for k in ['peel', 'peeling', 'exfoliat', 'scrub', 'gommage']):
+            cleanse_type = 'exfoliant'
+        else:
+            cleanse_type = 'water'
+        notes.append(f'guessed cleanse_type: {cleanse_type}')
+    return dict(include=include, step=step, cleanse_type=cleanse_type, size=size, skin_types=';'.join(skin),
                 avoid_skin_types=';'.join(sorted(avoid)), caution_en=caution, weights=w,
                 price=int(prices[0]) if prices else '', category=cat, notes=notes)
 
 # --- review sheet --------------------------------------------------------------------------
-SHEET_COLS = (['include', 'handle', 'title', 'vendor', 'kind', 'step', 'price_lkr', 'size', 'in_stock',
+SHEET_COLS = (['include', 'handle', 'title', 'vendor', 'kind', 'step', 'cleanse_type', 'price_lkr', 'size', 'in_stock',
                'skin_types', 'avoid_skin_types'] + [f'w_{c}' for c in CONCERNS] +
               ['caution_en', 'shelf', 'reviewed', 'notes'])
 
@@ -213,7 +223,8 @@ def cmd_review_sheet(a):
         for p in live:
             g = guess(p, C)
             row = dict(include=g['include'], handle=p['handle'], title=p['row']['Title'],
-                       vendor=p['row']['Vendor'], kind=g['category'], step=g['step'], price_lkr=g['price'],
+                       vendor=p['row']['Vendor'], kind=g['category'], step=g['step'],
+                       cleanse_type=g['cleanse_type'], price_lkr=g['price'],
                        size=g['size'], in_stock='yes', skin_types=g['skin_types'],
                        avoid_skin_types=g['avoid_skin_types'], caution_en=g['caution_en'], shelf='',
                        reviewed='', notes=' | '.join(g['notes']))
@@ -253,6 +264,13 @@ def cmd_build(a):
         step = s['step'].strip().lower()
         if step not in STEPS:
             errors.append(f'{where}: step "{step}" must be one of {STEPS}')
+        cleanse_type = (s.get('cleanse_type') or '').strip().lower()
+        if step == 'cleanser':
+            if cleanse_type not in ('water', 'oil', 'exfoliant'):
+                errors.append(f'{where}: cleanse_type must be water, oil, or exfoliant, got "{cleanse_type}"')
+        else:
+            if cleanse_type:
+                errors.append(f'{where}: cleanse_type must be blank for non-cleansers, got "{cleanse_type}"')
         skin = [t for t in re.split(r'[;,]', s['skin_types'].lower()) if t.strip()]
         avoid = [t for t in re.split(r'[;,]', s['avoid_skin_types'].lower()) if t.strip()]
         skin, avoid = [t.strip() for t in skin], [t.strip() for t in avoid]
@@ -283,6 +301,7 @@ def cmd_build(a):
         prices = {v['price'] for v in p['variants']}
         items.append({
             'id': h, 'name': r['Title'].strip(), 'brand': r['Vendor'].strip(), 'step': step,
+            'cleanseType': cleanse_type if (step == 'cleanser' and cleanse_type) else 'water',
             'price': int(float(price)) if price else 0, 'priceFrom': len(prices) > 1,
             'size': s['size'].strip(), 'inStock': s['in_stock'].strip().lower() != 'no',
             'skinTypes': skin, 'avoidSkinTypes': avoid, 'concerns': conc,

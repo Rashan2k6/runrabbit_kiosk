@@ -25,6 +25,7 @@ or it ships inside the tablet app.
 |---|---|
 | include | `yes` = show in the kiosk, `no` = leave out (sets and bundles start as `no`) |
 | step | cleanser, toner, serum, moisturiser, sunscreen, or mask. Fix wrong guesses |
+| cleanse_type | For cleansers only: water, oil, or exfoliant (blank for other steps) |
 | price_lkr, size | From Shopify (cheapest variant). Fix size if blank |
 | in_stock | `yes` / `no`. The export has no stock quantity, so this is manual for now |
 | skin_types | Skin types it truly suits: oily, dry, combination, sensitive, normal, or `all` (separate with `;`) |

@@ -7,6 +7,7 @@ class Product {
     required this.name,
     required this.brand,
     required this.step,
+    this.cleanseType = 'water',
     required this.price,
     this.priceFrom = false,
     this.size = '',
@@ -27,6 +28,7 @@ class Product {
   final String name;
   final String brand;
   final Step step;
+  final String cleanseType;
 
   /// Price in LKR.
   final int price;
@@ -69,6 +71,34 @@ class Product {
     return (text == null || text.isEmpty) ? null : text;
   }
 
+  Product copyWith({
+    int? price,
+    bool? priceFrom,
+    bool? inStock,
+  }) {
+    return Product(
+      id: id,
+      name: name,
+      brand: brand,
+      step: step,
+      cleanseType: cleanseType,
+      price: price ?? this.price,
+      priceFrom: priceFrom ?? this.priceFrom,
+      size: size,
+      inStock: inStock ?? this.inStock,
+      skinTypes: skinTypes,
+      concerns: concerns,
+      keyIngredients: keyIngredients,
+      avoidSkinTypes: avoidSkinTypes,
+      note: note,
+      shelf: shelf,
+      benefit: benefit,
+      howTo: howTo,
+      ingredients: ingredients,
+      image: image,
+    );
+  }
+
   factory Product.fromJson(Map<String, dynamic> j) {
     Map<String, String> strings(Object? v) => v == null
         ? const {}
@@ -84,6 +114,7 @@ class Product {
               orElse: () => Step.cleanser,
             )
           : Step.cleanser,
+      cleanseType: (j['cleanseType'] as String?) ?? 'water',
       price: (j['price'] as num?)?.toInt() ?? 0,
       priceFrom: (j['priceFrom'] as bool?) ?? false,
       size: (j['size'] as String?) ?? '',

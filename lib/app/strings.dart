@@ -61,6 +61,11 @@ const _en = <String, String>{
   'totalLabel': 'Total',
   'selectToSeeTotal': 'Select products to see the total',
   'estimatedNote': 'Estimated total. Ask our team to complete your purchase.',
+  'pricesUpdated': 'Prices updated {dateTime}',
+  'doubleCleanse': 'Double cleanse',
+  'doubleCleanseHint': 'Oil cleanser first, then your cleanser',
+  'oilCleanser': 'Oil cleanser',
+  'noOilCleanser': 'No oil cleanser available',
   'notInBrand': 'Not available in this brand',
   'brandRoutineHint': "Or choose a single brand's routine",
   'back': 'Back',
@@ -175,6 +180,11 @@ const _si = <String, String>{
   'totalLabel': 'මුළු මුදල', // TODO native speaker review
   'selectToSeeTotal': 'මුළු මුදල බැලීමට නිෂ්පාදන තෝරන්න', // TODO native speaker review
   'estimatedNote': 'ඇස්තමේන්තුගත මුළු මුදල. මිලදී ගැනීම සම්පූර්ණ කිරීමට අපගේ කණ්ඩායමෙන් විමසන්න.', // TODO native speaker review
+  'pricesUpdated': 'මිල ගණන් යාවත්කාලීන කළේ {dateTime}', // TODO native speaker review
+  'doubleCleanse': 'ද්විත්ව පිරිසිදු කිරීම', // TODO native speaker review
+  'doubleCleanseHint': 'මුලින්ම තෙල් ක්ලෙන්සරය, ඉන්පසු ඔබේ ක්ලෙන්සරය', // TODO native speaker review
+  'oilCleanser': 'තෙල් ක්ලෙන්සරය', // TODO native speaker review
+  'noOilCleanser': 'තෙල් ක්ලෙන්සරයක් නොමැත', // TODO native speaker review
   'notInBrand': 'මෙම සන්නාමයේ නොමැත', // TODO native speaker review
   'brandRoutineHint': 'නැතහොත් එක සන්නාමයක රුටිනයක් තෝරන්න', // TODO native speaker review
   'back': 'ආපසු',
